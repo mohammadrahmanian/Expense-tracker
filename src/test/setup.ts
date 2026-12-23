@@ -1,5 +1,6 @@
+import { afterEach, beforeAll, beforeEach, vi } from "vitest";
+
 import "@testing-library/jest-dom";
-import { beforeAll, beforeEach, afterEach, vi } from "vitest";
 
 // Mock window.matchMedia for responsive tests
 beforeAll(() => {

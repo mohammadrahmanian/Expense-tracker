@@ -1,22 +1,16 @@
-import Highcharts from "highcharts";
-import HighchartsReact from "highcharts-react-official";
 import * as React from "react";
 
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
+
 import { cn } from "@/lib/utils";
+
 import {
   readRootRadiusPx,
   useHighchartsOptions,
 } from "./highcharts-chart.utils";
 
-export type HighchartsConfig = {
-  [k in string]: {
-    label?: React.ReactNode;
-    color?: string;
-  };
-};
-
 type HighchartsContainerProps = {
-  config?: HighchartsConfig;
   options: Highcharts.Options;
   className?: string;
   id?: string;
@@ -26,7 +20,7 @@ type HighchartsContainerProps = {
 const HighchartsContainer = React.forwardRef<
   HTMLDivElement,
   HighchartsContainerProps
->(({ id, className, config, options, ...props }, ref) => {
+>(({ id, className, options, ...props }, ref) => {
   const uniqueId = React.useId();
   const chartId = `chart-${id || uniqueId.replace(/:/g, "")}`;
   const [rootRadiusPx, setRootRadiusPx] = React.useState(10);

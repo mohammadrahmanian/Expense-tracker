@@ -1,16 +1,11 @@
 import { type FC } from "react";
-import { Card } from "@/components/ui/card";
-import { Table, TableBody } from "@/components/ui/table";
+
+import { RecurringPagination } from "@/components/recurring/RecurringPagination";
 import { RecurringTabFilterBar } from "@/components/recurring/RecurringTabFilterBar";
 import { RecurringTableHeaders } from "@/components/recurring/RecurringTableHeaders";
 import { RecurringTableRow } from "@/components/recurring/RecurringTableRow";
-import { RecurringPagination } from "@/components/recurring/RecurringPagination";
-import { LoadingSkeleton } from "./LoadingSkeleton";
-import { EmptyState } from "./EmptyState";
-import {
-  getCategoryById,
-  getRecurringStatus,
-} from "@/lib/recurring-transactions.utils";
+import { Card } from "@/components/ui/card";
+import { Table, TableBody } from "@/components/ui/table";
 import type {
   CategoryFilterProps,
   PaginationProps,
@@ -18,7 +13,14 @@ import type {
   StatusFilterProps,
   TypeFilterProps,
 } from "@/lib/recurring-transactions.utils";
+import {
+  getCategoryById,
+  getRecurringStatus,
+} from "@/lib/recurring-transactions.utils";
 import type { Category, RecurringTransaction } from "@/types";
+
+import { EmptyState } from "./EmptyState";
+import { LoadingSkeleton } from "./LoadingSkeleton";
 
 const ErrorState: FC = () => (
   <div className="flex items-center justify-center py-12 text-sm text-muted-foreground">

@@ -1,8 +1,11 @@
 import { type FC } from "react";
-import { Button } from "@/components/ui/button";
+
 import { AlertCircle } from "lucide-react";
 import { Link } from "react-router-dom";
+
+import { Button } from "@/components/ui/button";
 import { type Category, type Transaction } from "@/types";
+
 import { RecentTransactionItem } from "./RecentTransactionItem";
 
 type RecentTransactionsProps = {

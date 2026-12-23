@@ -1,7 +1,10 @@
 import { type FC } from "react";
-import { type UseFormRegister } from "react-hook-form";
+
 import { Pencil } from "lucide-react";
+import { type UseFormRegister } from "react-hook-form";
+
 import { Input } from "@/components/ui/input";
+
 import { type QuickExpenseFormData } from "../QuickExpenseModal.types";
 
 type QuickExpenseDescriptionFieldProps = {

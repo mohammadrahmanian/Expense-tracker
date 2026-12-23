@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { HighchartsContainer } from "@/components/ui/highcharts-chart";
 import {
@@ -9,8 +10,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { escapeHtml } from "@/lib/utils";
 import { buildCategorySeriesData } from "@/lib/reports.utils";
+import { escapeHtml } from "@/lib/utils";
 import { type CategorySpending, type MonthlyData } from "@/types";
 
 type CategoryBreakdownChartProps = {

@@ -1,6 +1,8 @@
 import { type FC } from "react";
-import { Category } from "@/types";
+
 import { Skeleton } from "@/components/ui/skeleton";
+import { Category } from "@/types";
+
 import {
   QuickCategorySelect,
   QuickIncomeCategorySelect,

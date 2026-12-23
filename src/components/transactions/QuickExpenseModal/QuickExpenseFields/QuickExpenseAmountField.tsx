@@ -1,6 +1,9 @@
 import { type FC } from "react";
+
 import { type FieldError, type UseFormRegister } from "react-hook-form";
+
 import { Input } from "@/components/ui/input";
+
 import { type QuickExpenseFormData } from "../QuickExpenseModal.types";
 
 type QuickExpenseAmountFieldProps = {

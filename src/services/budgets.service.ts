@@ -1,6 +1,7 @@
-import { Budget } from "@/types";
-import { apiClient } from "./api-client";
 import { handleApiError } from "@/lib/error-handling";
+import { Budget } from "@/types";
+
+import { apiClient } from "./api-client";
 
 export const budgetsService = {
   getAll: async (): Promise<Budget[]> => {

@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { defineConfig, loadEnv } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
+
 import { validateEnv } from "./src/utils/validateEnv";
 
 // https://vitejs.dev/config/
@@ -28,7 +29,7 @@ export default defineConfig(({ mode }) => {
     env.SENTRY_AUTH_TOKEN && env.SENTRY_ORG && env.SENTRY_PROJECT;
 
   // Validate and normalize the proxy target
-  let rawProxyTarget = env.VITE_API_PROXY_TARGET;
+  const rawProxyTarget = env.VITE_API_PROXY_TARGET;
 
   // Normalize the proxy target:
   // 1. Strip trailing "/api" to avoid duplication (proxy already adds /api)

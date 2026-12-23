@@ -1,7 +1,9 @@
 import { type FC } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CategoryPieChart } from "@/components/charts/CategoryPieChart";
+
 import { AlertCircle } from "lucide-react";
+
+import { CategoryPieChart } from "@/components/charts/CategoryPieChart";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { type CategorySpending } from "@/types";
 
 type ExpenseByCategoryProps = {

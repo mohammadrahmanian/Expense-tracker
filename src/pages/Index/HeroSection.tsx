@@ -1,8 +1,10 @@
 import { type FC } from "react";
-import { Link } from "react-router-dom";
+
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import { Hexagon } from "lucide-react";
+import { Link } from "react-router-dom";
+
+import { Button } from "@/components/ui/button";
 
 const container = {
   hidden: { opacity: 0 },

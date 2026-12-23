@@ -1,9 +1,12 @@
 import { type FC } from "react";
+
+import { format } from "date-fns";
+
 import { Badge } from "@/components/ui/badge";
 import { TableCell, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import { Category, Transaction } from "@/types";
-import { format } from "date-fns";
+
 import { ActionsMenu } from "./ActionsMenu";
 import { TransactionTypeIcon } from "./TransactionTypeIcon";
 

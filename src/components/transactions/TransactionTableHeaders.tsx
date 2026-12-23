@@ -1,6 +1,8 @@
 import { type FC } from "react";
-import { TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
 import { ArrowUpDown, ChevronDown, ChevronUp } from "lucide-react";
+
+import { TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 type TransactionTableHeadersProps = {
   sortField: "date" | "amount";

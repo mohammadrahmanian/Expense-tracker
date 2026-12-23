@@ -1,6 +1,7 @@
 import { type FC } from "react";
-import { Link } from "react-router-dom";
+
 import { Globe, Smartphone } from "lucide-react";
+import { Link } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
 

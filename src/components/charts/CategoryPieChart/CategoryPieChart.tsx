@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import { Badge } from "@/components/ui/badge";
 import { HighchartsContainer } from "@/components/ui/highcharts-chart";
 import { escapeHtml } from "@/lib/utils";

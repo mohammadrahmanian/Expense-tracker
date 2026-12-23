@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import { Card } from "@/components/ui/card";
 
 const ComingSoonCard: FC<{ overline: string }> = ({ overline }) => (

@@ -1,7 +1,9 @@
 import { useMemo, useState } from "react";
-import type React from "react";
-import { Button } from "@/components/ui/button";
+
 import { AlertTriangle, Home, RefreshCw, Sparkles } from "lucide-react";
+import type React from "react";
+
+import { Button } from "@/components/ui/button";
 
 interface ErrorFallbackProps {
   error?: Error;

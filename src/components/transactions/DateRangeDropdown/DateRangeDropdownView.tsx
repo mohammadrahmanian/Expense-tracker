@@ -1,15 +1,17 @@
 import { type FC } from "react";
+
+import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 import { DatePreset } from "@/lib/transactions.utils";
-import { DateRangeTrigger } from "./DateRangeTrigger";
+
 import { DateRangeDesktopPanel } from "./DateRangeDesktopPanel";
-import { DateRangeMobileSheet } from "./DateRangeMobileSheet";
 import type { DateRangePanelProps } from "./DateRangeDropdown.utils";
+import { DateRangeMobileSheet } from "./DateRangeMobileSheet";
+import { DateRangeTrigger } from "./DateRangeTrigger";
 
 type DateRangeDropdownViewProps = {
   isLargeScreen: boolean;

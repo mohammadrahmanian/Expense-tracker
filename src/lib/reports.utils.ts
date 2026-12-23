@@ -6,6 +6,7 @@ import {
   startOfMonth,
   subMonths,
 } from "date-fns";
+
 import { type CategorySpending, type MonthlyData } from "@/types";
 
 export type TimeRangeValue = "3m" | "6m" | "12m" | "custom";

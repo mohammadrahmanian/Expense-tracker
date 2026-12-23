@@ -1,6 +1,9 @@
 import { type FC } from "react";
-import { cn } from "@/lib/utils";
+
 import { Ellipsis, Search } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+
 import { ICON_OPTIONS } from "../CategoryFormDialog.constants";
 
 type IconPickerProps = {

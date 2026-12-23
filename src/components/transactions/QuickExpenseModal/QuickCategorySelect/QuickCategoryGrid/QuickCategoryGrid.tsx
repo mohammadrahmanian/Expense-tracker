@@ -1,7 +1,10 @@
 import { type FC } from "react";
+
 import { Ellipsis } from "lucide-react";
-import { Category } from "@/types";
+
 import { getCategoryIcon } from "@/components/categories/CategoryFormDialog/CategoryFormDialog.constants";
+import { Category } from "@/types";
+
 import { QuickCategoryCard } from "../QuickCategoryCard";
 import { QuickCategoryOtherSelect } from "../QuickCategoryOtherSelect";
 

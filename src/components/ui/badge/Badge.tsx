@@ -1,8 +1,10 @@
 import { type FC } from "react";
+
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+
 import { dotColorMap, dotSizeMap } from "./Badge.utils";
 
 const badgeVariants = cva(

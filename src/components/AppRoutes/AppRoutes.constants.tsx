@@ -12,6 +12,7 @@ import RecurringTransactions from "@/pages/RecurringTransactions";
 import Register from "@/pages/Register";
 import { Reports } from "@/pages/Reports";
 import { Transactions } from "@/pages/Transactions";
+
 import { type RouteConfig } from "./AppRoutes.types";
 
 export const ROUTES: RouteConfig[] = [

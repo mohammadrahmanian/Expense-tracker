@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import { getCategoryIcon } from "@/components/categories/CategoryFormDialog/CategoryFormDialog.constants";
 import { Label } from "@/components/ui/label";
 import {

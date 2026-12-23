@@ -1,3 +1,5 @@
+import { Edit, Loader2, MoreHorizontal, Trash2 } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -6,7 +8,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Transaction } from "@/types";
-import { Edit, Loader2, MoreHorizontal, Trash2 } from "lucide-react";
 
 interface ActionsMenuProps {
   transaction: Transaction;

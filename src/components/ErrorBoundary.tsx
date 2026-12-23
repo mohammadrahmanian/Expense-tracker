@@ -1,5 +1,7 @@
 import React from "react";
+
 import * as Sentry from "@sentry/react";
+
 import ErrorFallback from "@/components/ErrorFallback";
 
 type BoundaryVariant = "app" | "page" | "component";

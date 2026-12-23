@@ -1,14 +1,16 @@
 import { type FC } from "react";
+
 import { Button } from "@/components/ui/button";
 import { Category } from "@/types";
-import { FilterChipGroup } from "./FilterChipGroup";
+
 import { AmountRangeInputs } from "./AmountRangeInputs";
-import { FilterDateSection } from "./FilterDateSection";
 import {
-  TYPE_OPTIONS,
-  SORT_OPTIONS,
   type DraftFilterState,
+  SORT_OPTIONS,
+  TYPE_OPTIONS,
 } from "./FilterBottomsheetContent.utils";
+import { FilterChipGroup } from "./FilterChipGroup";
+import { FilterDateSection } from "./FilterDateSection";
 
 type FilterBottomsheetContentProps = {
   draft: DraftFilterState;

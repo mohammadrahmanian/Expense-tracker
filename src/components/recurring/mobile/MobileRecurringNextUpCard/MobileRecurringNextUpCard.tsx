@@ -1,6 +1,8 @@
-import { Card } from "@/components/ui/card";
-import { CalendarClock } from "lucide-react";
 import { type FC } from "react";
+
+import { CalendarClock } from "lucide-react";
+
+import { Card } from "@/components/ui/card";
 
 export const MobileRecurringNextUpCard: FC = () => (
   <Card className="p-3.5 bg-info-100 border-info-300 dark:bg-info-700/20 dark:border-info-700">

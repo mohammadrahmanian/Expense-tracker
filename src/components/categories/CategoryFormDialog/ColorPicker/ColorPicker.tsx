@@ -1,7 +1,10 @@
 import { type FC, useRef } from "react";
+
+import { Plus } from "lucide-react";
+
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { Plus } from "lucide-react";
+
 import { COLOR_OPTIONS } from "../CategoryFormDialog.constants";
 
 /** Values accepted by native `<input type="color">` (exactly # + 6 hex digits). */

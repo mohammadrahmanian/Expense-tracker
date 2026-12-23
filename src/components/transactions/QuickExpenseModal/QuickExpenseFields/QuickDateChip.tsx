@@ -1,12 +1,14 @@
-import { useState, type FC } from "react";
+import { type FC, useState } from "react";
+
+import { format, isToday, isYesterday } from "date-fns";
+import { Calendar as CalendarIcon, ChevronDown } from "lucide-react";
+
 import { Calendar } from "@/components/ui/calendar";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Calendar as CalendarIcon, ChevronDown } from "lucide-react";
-import { format, isToday, isYesterday } from "date-fns";
 
 type QuickDateChipProps = {
   value: Date;

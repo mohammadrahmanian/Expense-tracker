@@ -1,15 +1,16 @@
-import { DatePreset } from "@/lib/transactions.utils";
 import { format, subMonths } from "date-fns";
-import type { DateRange } from "react-day-picker";
 import {
   Calendar,
+  CalendarArrowDown,
   CalendarCheck,
   CalendarMinus,
-  CalendarArrowDown,
-  CalendarSearch,
   CalendarRange,
+  CalendarSearch,
   type LucideIcon,
 } from "lucide-react";
+import type { DateRange } from "react-day-picker";
+
+import { DatePreset } from "@/lib/transactions.utils";
 
 type PresetGroup = "day" | "month" | "custom";
 

@@ -1,14 +1,17 @@
 import { type FC, useMemo } from "react";
-import { useFormState, useWatch, UseFormReturn } from "react-hook-form";
+
+import { UseFormReturn, useFormState, useWatch } from "react-hook-form";
+
 import { Card } from "@/components/ui/card";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import { Category } from "@/types";
+
 import { RecurringTransactionFormValues } from "../RecurringTransactionForm.types";
-import { buildPreviewData } from "./RecurringPreviewCard.utils";
+import { PreviewOccurrencesList } from "./PreviewOccurrencesList";
+import { PreviewScheduleRows } from "./PreviewScheduleRows";
 import { PreviewStatusPill } from "./PreviewStatusPill";
 import { PreviewSummaryRow } from "./PreviewSummaryRow";
-import { PreviewScheduleRows } from "./PreviewScheduleRows";
-import { PreviewOccurrencesList } from "./PreviewOccurrencesList";
+import { buildPreviewData } from "./RecurringPreviewCard.utils";
 
 type RecurringPreviewCardProps = {
   form: UseFormReturn<RecurringTransactionFormValues>;

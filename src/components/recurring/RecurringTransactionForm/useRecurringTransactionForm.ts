@@ -1,23 +1,28 @@
 import { useMemo } from "react";
-import { useForm, useWatch, type Resolver } from "react-hook-form";
+
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCategories } from "@/hooks/queries/useCategories";
+import { type Resolver, useForm, useWatch } from "react-hook-form";
+
 import { useCreateRecurringTransaction } from "@/hooks/mutations/useCreateRecurringTransaction";
 import { useUpdateRecurringTransaction } from "@/hooks/mutations/useUpdateRecurringTransaction";
+import { useCategories } from "@/hooks/queries/useCategories";
+
 import {
-  recurringTransactionCreateSchema,
   makeRecurringTransactionEditSchema,
+  recurringTransactionCreateSchema,
   type RecurringTransactionFormProps,
   type RecurringTransactionFormValues,
 } from "./RecurringTransactionForm.types";
 import {
-  getCreateDefaultValues,
-  getEditDefaultValues,
   createCreateSubmitHandler,
   createEditSubmitHandler,
+  getCreateDefaultValues,
+  getEditDefaultValues,
 } from "./RecurringTransactionForm.utils";
 
-export function useRecurringTransactionForm(props: RecurringTransactionFormProps) {
+export function useRecurringTransactionForm(
+  props: RecurringTransactionFormProps,
+) {
   const isEditing = props.mode === "edit";
 
   const { data: categories = [], isLoading: isCategoriesLoading } =
@@ -38,7 +43,9 @@ export function useRecurringTransactionForm(props: RecurringTransactionFormProps
     // The create/edit schemas validate different field sets (see types file); a single
     // controlled cast bridges the resolver's narrower inferred type to the RHF form's
     // superset type so the rest of the form gets fully typed `watch`/`setValue` calls.
-    resolver: zodResolver(schema) as unknown as Resolver<RecurringTransactionFormValues>,
+    resolver: zodResolver(
+      schema,
+    ) as unknown as Resolver<RecurringTransactionFormValues>,
     defaultValues: isEditing
       ? getEditDefaultValues(props.transaction)
       : getCreateDefaultValues(),

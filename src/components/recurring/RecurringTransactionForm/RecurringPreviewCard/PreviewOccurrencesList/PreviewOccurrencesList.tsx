@@ -1,6 +1,7 @@
 import { type FC } from "react";
-import { cn } from "@/lib/utils";
+
 import { OccurrencePreview } from "@/lib/recurring-transactions.utils";
+import { cn } from "@/lib/utils";
 
 type PreviewOccurrencesListProps = {
   occurrences: OccurrencePreview[];

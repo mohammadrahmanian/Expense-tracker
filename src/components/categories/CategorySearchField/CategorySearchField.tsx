@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import { SearchBar } from "@/components/ui/search-bar";
 
 type CategorySearchFieldProps = {

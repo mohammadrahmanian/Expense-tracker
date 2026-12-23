@@ -1,6 +1,8 @@
 import { type FC } from "react";
-import { Link } from "react-router-dom";
+
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+
 import { Button } from "@/components/ui/button";
 
 const fadeUp = {

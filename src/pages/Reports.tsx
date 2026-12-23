@@ -1,4 +1,5 @@
 import { type FC, useMemo, useState } from "react";
+
 import { DashboardLayout } from "@/components/layouts/DashboardLayout";
 import { CategoryBreakdownChart } from "@/components/reports/CategoryBreakdownChart";
 import { IncomeVsExpensesChart } from "@/components/reports/IncomeVsExpensesChart";
@@ -12,8 +13,8 @@ import { useReports } from "@/hooks/queries/useReports";
 import {
   addCategoryPercentages,
   getDateRangeForTimeRange,
-  validateDateRange,
   type TimeRangeValue,
+  validateDateRange,
 } from "@/lib/reports.utils";
 
 export const Reports: FC = () => {

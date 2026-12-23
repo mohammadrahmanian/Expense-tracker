@@ -1,9 +1,12 @@
 import axios from "axios";
-import { apiClient } from "./api-client";
+
 import { handleApiError } from "@/lib/error-handling";
+import type { AuthResponse } from "@/types";
+
+import { apiClient } from "./api-client";
 
 export const authService = {
-  login: async (email: string, password: string): Promise<{ user: any }> => {
+  login: async (email: string, password: string): Promise<AuthResponse> => {
     try {
       const response = await apiClient.post("/users/login", {
         email,
@@ -28,7 +31,7 @@ export const authService = {
     email: string,
     password: string,
     name: string,
-  ): Promise<{ user: any }> => {
+  ): Promise<AuthResponse> => {
     try {
       const response = await apiClient.post("/users/register", {
         email,
@@ -66,7 +69,7 @@ export const authService = {
     }
   },
 
-  getCurrentUser: async (): Promise<any> => {
+  getCurrentUser: async (): Promise<AuthResponse> => {
     try {
       const response = await apiClient.get("/users/me");
       return response.data;

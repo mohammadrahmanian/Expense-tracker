@@ -1,10 +1,13 @@
 import { type FC } from "react";
+
+import { Loader2 } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 import {
   ResponsiveDialog as Dialog,
   ResponsiveDialogContent as DialogContent,
 } from "@/components/ui/responsive-dialog";
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
+
 import { QuickExpenseFields } from "./QuickExpenseFields";
 import { QuickExpenseModalHeader } from "./QuickExpenseModalHeader";
 import { useQuickExpenseModal } from "./useQuickExpenseModal";

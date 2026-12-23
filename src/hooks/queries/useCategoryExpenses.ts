@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { transactionsService, categoriesService } from "@/services/api";
+
 import { queryKeys } from "@/lib/query-keys";
+import { categoriesService, transactionsService } from "@/services/api";
 import { CategorySpending } from "@/types";
 
 /**

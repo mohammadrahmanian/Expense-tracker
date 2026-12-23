@@ -1,9 +1,11 @@
-import { DashboardLayout } from "@/components/layouts/DashboardLayout";
-import { Card, CardContent } from "@/components/ui/card";
+import React from "react";
+
 import { Icon } from "@iconify/react";
 import { ChevronRight } from "lucide-react";
-import React from "react";
 import { Link } from "react-router-dom";
+
+import { DashboardLayout } from "@/components/layouts/DashboardLayout";
+import { Card, CardContent } from "@/components/ui/card";
 
 interface MoreMenuItem {
   name: string;

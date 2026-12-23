@@ -1,6 +1,7 @@
-import { Category } from "@/types";
-import { apiClient } from "./api-client";
 import { handleApiError } from "@/lib/error-handling";
+import { Category } from "@/types";
+
+import { apiClient } from "./api-client";
 
 export const categoriesService = {
   getAll: async (): Promise<Category[]> => {

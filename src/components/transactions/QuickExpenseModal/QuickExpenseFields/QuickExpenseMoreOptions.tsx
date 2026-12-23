@@ -1,10 +1,13 @@
 import { type FC } from "react";
+
 import { ChevronDown, ChevronRight, Settings } from "lucide-react";
+
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+
 import { MoreOptionsSection } from "./MoreOptionsSection";
 
 type QuickExpenseMoreOptionsProps = {

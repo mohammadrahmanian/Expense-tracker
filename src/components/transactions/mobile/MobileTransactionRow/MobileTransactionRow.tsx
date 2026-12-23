@@ -1,6 +1,9 @@
 import { type FC } from "react";
+
 import { motion } from "framer-motion";
+
 import { Category, Transaction } from "@/types";
+
 import { MobileTransactionRowActions } from "./MobileTransactionRowActions";
 import { MobileTransactionRowContent } from "./MobileTransactionRowContent";
 import { useSwipeReveal } from "./useSwipeReveal";

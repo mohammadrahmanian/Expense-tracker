@@ -1,18 +1,3 @@
-import { startOfDay, endOfDay } from "date-fns";
-import { useScrollToTopOnChange } from "@/hooks/useScrollToTopOnChange";
-import {
-  buildInfiniteQueryParams,
-  buildQueryParams,
-  DatePreset,
-  hasActiveFilters,
-  TransactionFilterState,
-  type AmountRangeProps,
-  type DateFilterProps,
-  type SearchProps,
-  type TypeFilterProps,
-  type SortProps,
-  type PaginationProps,
-} from "@/lib/transactions.utils";
 import {
   useCallback,
   useEffect,
@@ -21,6 +6,23 @@ import {
   useRef,
   useState,
 } from "react";
+
+import { endOfDay, startOfDay } from "date-fns";
+
+import { useScrollToTopOnChange } from "@/hooks/useScrollToTopOnChange";
+import {
+  type AmountRangeProps,
+  buildInfiniteQueryParams,
+  buildQueryParams,
+  type DateFilterProps,
+  DatePreset,
+  hasActiveFilters,
+  type PaginationProps,
+  type SearchProps,
+  type SortProps,
+  TransactionFilterState,
+  type TypeFilterProps,
+} from "@/lib/transactions.utils";
 
 export type BulkFilterPayload = Partial<
   Pick<
@@ -195,9 +197,12 @@ export const useTransactionFilters = () => {
     dispatch({ type: "CLEAR_FILTERS" });
   };
 
-  const queryParams = useMemo(() => buildQueryParams(state), [state, dateTick]);
+  const queryParams = useMemo(
+    () => buildQueryParams(state, new Date(dateTick)),
+    [state, dateTick],
+  );
   const infiniteQueryParams = useMemo(
-    () => buildInfiniteQueryParams(state),
+    () => buildInfiniteQueryParams(state, new Date(dateTick)),
     [state, dateTick],
   );
   const activeFilters = hasActiveFilters(state);

@@ -1,8 +1,9 @@
+import { useMemo, useState } from "react";
+
 import { useDeleteCategory } from "@/hooks/mutations/useDeleteCategory";
 import { useCategories } from "@/hooks/queries/useCategories";
 import { useMonthlyCategoryTotals } from "@/hooks/queries/useMonthlyCategoryTotals";
 import type { Category } from "@/types";
-import { useMemo, useState } from "react";
 
 export function useCategoriesPage() {
   const [activeType, setActiveType] = useState<"EXPENSE" | "INCOME">("EXPENSE");

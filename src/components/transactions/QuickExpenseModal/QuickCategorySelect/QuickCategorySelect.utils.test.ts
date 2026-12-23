@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { resolveQuickPickCategories } from "./QuickCategorySelect.utils";
+
 import { Category } from "@/types";
+
+import { resolveQuickPickCategories } from "./QuickCategorySelect.utils";
 
 function makeCategory(id: string, name: string): Category {
   return { id, name, color: "#000000", type: "EXPENSE" };

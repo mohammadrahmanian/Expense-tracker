@@ -1,7 +1,8 @@
 import { type FC } from "react";
+
+import { RecurringTableHeaders } from "@/components/recurring/RecurringTableHeaders";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
-import { RecurringTableHeaders } from "@/components/recurring/RecurringTableHeaders";
 
 export const LoadingSkeleton: FC = () => (
   <div className="overflow-x-auto">

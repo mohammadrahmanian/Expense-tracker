@@ -1,7 +1,8 @@
+import React, { createContext, useContext, useEffect, useState } from "react";
+
 import { handleApiError } from "@/lib/error-handling";
 import { authService } from "@/services/api";
 import { AuthContextType, User } from "@/types";
-import React, { createContext, useContext, useEffect, useState } from "react";
 
 export const AuthContext = createContext<AuthContextType | undefined>(
   undefined,
@@ -28,9 +29,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     // Check if user is logged in on app start
     const checkAuthStatus = async () => {
       try {
-        const userData = await authService.getCurrentUser();
-        setUser(userData);
-      } catch (error) {
+        const response = await authService.getCurrentUser();
+        setUser(response.user);
+      } catch {
         localStorage.removeItem("user");
       } finally {
         setIsInitializingAuth(false);
@@ -47,7 +48,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
       setUser(response.user);
       localStorage.setItem("user", JSON.stringify(response.user));
-    } catch (error: any) {
+    } catch (error) {
       // Sentry reporting is handled at the service layer to avoid duplicates
       handleApiError(
         error,
@@ -70,7 +71,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
       setUser(response.user);
       localStorage.setItem("user", JSON.stringify(response.user));
-    } catch (error: any) {
+    } catch (error) {
       // Sentry reporting is handled at the service layer to avoid duplicates
       handleApiError(
         error,

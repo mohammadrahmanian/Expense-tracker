@@ -1,9 +1,12 @@
 import { type FC } from "react";
+
 import type { DateRange } from "react-day-picker";
+
 import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
-import { DateRangeFooter } from "./DateRangeFooter";
+
 import { formatDateLabel } from "./DateRangeCalendarPanel.utils";
+import { DateRangeFooter } from "./DateRangeFooter";
 
 type CalendarModeProps =
   | {

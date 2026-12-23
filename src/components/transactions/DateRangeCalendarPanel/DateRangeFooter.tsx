@@ -1,5 +1,7 @@
 import { type FC } from "react";
+
 import { CalendarCheck } from "lucide-react";
+
 import { formatDateLabel } from "./DateRangeCalendarPanel.utils";
 
 type DateRangeFooterProps = {

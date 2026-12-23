@@ -1,4 +1,5 @@
 import { type FC, useEffect, useState } from "react";
+
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { currencySymbols, useCurrency } from "@/contexts/CurrencyContext";

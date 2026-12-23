@@ -1,7 +1,9 @@
 import { type FC } from "react";
+
 import { AlertCircle, Target } from "lucide-react";
-import { type DashboardStats } from "@/types";
+
 import { Card } from "@/components/ui/card";
+import { type DashboardStats } from "@/types";
 
 type SavingsProgressProps = {
   stats: DashboardStats | undefined;

@@ -1,7 +1,9 @@
-import { useQuery } from "@tanstack/react-query";
-import { categoriesService } from "@/services/api";
-import { queryKeys } from "@/lib/query-keys";
 import { useMemo } from "react";
+
+import { useQuery } from "@tanstack/react-query";
+
+import { queryKeys } from "@/lib/query-keys";
+import { categoriesService } from "@/services/api";
 
 /**
  * Hook for fetching all categories with optional type filtering

@@ -6,7 +6,8 @@
  */
 
 import * as Sentry from "@sentry/react";
-import { ErrorType, ErrorContext } from "@/types/errors";
+
+import { ErrorContext, ErrorType } from "@/types/errors";
 
 /**
  * Initialize Sentry for error tracking and performance monitoring

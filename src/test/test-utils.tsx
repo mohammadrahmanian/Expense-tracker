@@ -1,14 +1,16 @@
 import React, { ReactElement } from "react";
+
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, RenderOptions } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
 import { vi } from "vitest";
+
 import { AuthContext } from "@/contexts/AuthContext";
-import { type AuthContextType } from "@/types";
 import {
   CurrencyContext,
   type CurrencyContextType,
 } from "@/contexts/CurrencyContext";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { type AuthContextType } from "@/types";
 
 // Mock user data for testing
 export const mockUser = {

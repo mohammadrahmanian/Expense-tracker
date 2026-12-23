@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+
 import {
   FALLBACK_CATEGORY_ICON,
-  ICON_BY_NAME,
   getCategoryIcon,
+  ICON_BY_NAME,
 } from "./CategoryFormDialog.constants";
 
 describe("getCategoryIcon", () => {

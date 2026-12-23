@@ -1,7 +1,9 @@
 import { type FC } from "react";
+
 import { DateRangeCalendarPanel } from "@/components/transactions/DateRangeCalendarPanel";
-import { DateRangePresetList } from "./DateRangePresetList";
+
 import type { DateRangePanelProps } from "./DateRangeDropdown.utils";
+import { DateRangePresetList } from "./DateRangePresetList";
 
 export const DateRangeDesktopPanel: FC<DateRangePanelProps> = ({
   preset,

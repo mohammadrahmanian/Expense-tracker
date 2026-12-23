@@ -1,7 +1,9 @@
-import { useMemo, useState, type FC } from "react";
-import { Category } from "@/types";
-import { QuickCategoryEmptyState } from "./QuickCategoryEmptyState";
+import { type FC, useMemo, useState } from "react";
+
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { Category } from "@/types";
+
+import { QuickCategoryEmptyState } from "./QuickCategoryEmptyState";
 import { QuickCategoryGrid } from "./QuickCategoryGrid";
 import {
   EXPENSE_QUICK_PICK_NAMES,

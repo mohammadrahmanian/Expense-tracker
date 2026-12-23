@@ -1,4 +1,5 @@
 import { type FC, type ReactNode } from "react";
+
 import { AlertTriangle, Loader2 } from "lucide-react";
 
 type OAuthConsentStatusProps = {

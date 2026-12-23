@@ -1,6 +1,7 @@
 import { type FC } from "react";
+
 import { Repeat } from "lucide-react";
-import { ToggleChip } from "@/components/ui/toggle-chip";
+
 import {
   Select,
   SelectContent,
@@ -8,6 +9,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { ToggleChip } from "@/components/ui/toggle-chip";
+
 import { type QuickExpenseFormData } from "../../QuickExpenseModal.types";
 import { QuickDateChip } from "../QuickDateChip";
 

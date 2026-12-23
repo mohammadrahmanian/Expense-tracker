@@ -1,6 +1,8 @@
 import { type FC } from "react";
+
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -15,8 +17,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { cn } from "@/lib/utils";
 import { type TimeRangeValue } from "@/lib/reports.utils";
+import { cn } from "@/lib/utils";
 
 type TimeRangePickerProps = {
   timeRange: TimeRangeValue;

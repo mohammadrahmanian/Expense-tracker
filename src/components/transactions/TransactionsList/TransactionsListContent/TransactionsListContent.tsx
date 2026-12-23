@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import { TransactionTableHeaders } from "@/components/transactions/TransactionTableHeaders";
 import { TransactionTableRow } from "@/components/transactions/TransactionTableRow";
 import { Table, TableBody } from "@/components/ui/table";

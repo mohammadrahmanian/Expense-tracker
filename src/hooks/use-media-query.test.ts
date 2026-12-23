@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, afterEach } from "vitest";
 import { act, renderHook } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
 import { useMediaQuery } from "./use-media-query";
 
 const createMatchMedia = (matches: boolean) => {

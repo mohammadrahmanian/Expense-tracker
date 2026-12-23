@@ -1,9 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { categoriesService } from "@/services/api";
-import { queryKeys } from "@/lib/query-keys";
 import { toast } from "sonner";
-import type { Category } from "@/types";
+
 import { handleApiError } from "@/lib/error-handling";
+import { queryKeys } from "@/lib/query-keys";
+import { categoriesService } from "@/services/api";
+import type { Category } from "@/types";
 
 /**
  * Hook for creating a new category

@@ -6,11 +6,11 @@ import {
   GraduationCap,
   Heart,
   Home,
+  type LucideIcon,
   Plane,
   ShoppingCart,
   Utensils,
   Zap,
-  type LucideIcon,
 } from "lucide-react";
 
 /** Width in px of the revealed actions area. Matches two `w-20` buttons in `MobileTransactionRowActions`. */

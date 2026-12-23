@@ -1,7 +1,10 @@
-import Highcharts from "highcharts";
 import * as React from "react";
 
-function mergeAxisDefaults(axis: any, isYAxis = false) {
+import Highcharts from "highcharts";
+
+function mergeAxisDefaults<
+  T extends Highcharts.XAxisOptions | Highcharts.YAxisOptions,
+>(axis: T, isYAxis = false): T {
   const defaultColors = isYAxis
     ? {
         gridLineColor: "hsl(var(--border))",
@@ -38,7 +41,7 @@ function mergeAxisDefaults(axis: any, isYAxis = false) {
         ...axis?.title,
       },
     }),
-  };
+  } as T;
 }
 
 export function readRootRadiusPx(): number {

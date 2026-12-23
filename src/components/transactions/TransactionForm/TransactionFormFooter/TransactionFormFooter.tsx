@@ -1,7 +1,9 @@
 import { type FC } from "react";
+
+import { Loader2 } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { ResponsiveDialogFooter as DialogFooter } from "@/components/ui/responsive-dialog";
-import { Loader2 } from "lucide-react";
 
 type TransactionFormFooterProps = {
   isEditing: boolean;

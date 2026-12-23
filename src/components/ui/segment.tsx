@@ -1,4 +1,5 @@
 import * as React from "react";
+
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { cva, type VariantProps } from "class-variance-authority";
 
@@ -70,5 +71,5 @@ const SegmentItem = React.forwardRef<
 ));
 SegmentItem.displayName = "SegmentItem";
 
-export { Segment, SegmentList, SegmentItem, segmentItemVariants };
+export { Segment, SegmentItem, segmentItemVariants, SegmentList };
 export { TabsContent } from "@/components/ui/tabs";

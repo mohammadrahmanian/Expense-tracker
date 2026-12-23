@@ -1,10 +1,12 @@
+import { type FC, useMemo, useState } from "react";
+
 import { DashboardLayout } from "@/components/layouts/DashboardLayout";
 import { DeleteTransactionDialog } from "@/components/transactions/DeleteTransactionDialog";
+import { MobileTransactionsView } from "@/components/transactions/mobile/MobileTransactionsView";
 import { TransactionForm } from "@/components/transactions/TransactionForm";
 import { TransactionsList } from "@/components/transactions/TransactionsList";
 import { TransactionsPageHeader } from "@/components/transactions/TransactionsPageHeader";
 import { TransactionsSummaryCards } from "@/components/transactions/TransactionsSummaryCards";
-import { MobileTransactionsView } from "@/components/transactions/mobile/MobileTransactionsView";
 import {
   ResponsiveDialog as Dialog,
   ResponsiveDialogContent as DialogContent,
@@ -18,7 +20,6 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useTransactionFilters } from "@/hooks/useTransactionFilters";
 import { calculatePageTotals } from "@/lib/transactions.utils";
 import { Transaction } from "@/types";
-import { useMemo, useState, type FC } from "react";
 
 export const Transactions: FC = () => {
   const isMobile = useIsMobile();

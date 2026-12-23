@@ -1,3 +1,9 @@
+## Communication
+
+When answering questions, always answer simple, short, concise, and in ASD-STE100 format.
+
+When writing .md files, always use the ASD-STE100 format.
+
 ## Workflow
 
 When a prompt asks to add a feature, fix a bug, or add tests:
@@ -10,7 +16,8 @@ When a prompt asks to add a feature, fix a bug, or add tests:
 6. Use git convention naming for branches (e.g., `feat/add-export`, `fix/login-error`)
 7. Never commit `plan.md` to the repository
 8. Once done with a task implementation, run the typecheck command to ensure no type errors: `npm run typecheck:all`
-9. Make sure to clean up the unused imports, variables, and code and leave no tech debts behind when the task is done.
+9. Make sure to clean up the unused imports, variables, and code
+10. Always verify the code with the lint command when the task is done: `npm run lint`. Fix all errors and warnings in the files you changed
 
 **Tech Stack:** React 18, TypeScript, Vite, TanStack Query, Tailwind CSS, shadcn/ui
 
@@ -252,6 +259,8 @@ npm run build      # Production build
 npm run typecheck  # Check TypeScript
 npm run test       # Run tests
 npm run format.fix # Format code
+npm run lint       # ESLint and Prettier; both must pass
+npm run lint.fix   # Auto-fix lint and Prettier issues
 ```
 
 ---
@@ -259,4 +268,5 @@ npm run format.fix # Format code
 ## Pre-Commit Checklist
 
 - [ ] `npm run typecheck` - no errors
+- [ ] `npm run lint` - no errors or warnings
 - [ ] `npm run test` - all pass

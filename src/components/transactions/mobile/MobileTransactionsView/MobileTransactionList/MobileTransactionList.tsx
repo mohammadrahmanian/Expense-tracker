@@ -1,8 +1,11 @@
-import { useCallback, useState, type FC, type RefObject } from "react";
+import { type FC, type RefObject, useCallback, useState } from "react";
+
 import { Loader2 } from "lucide-react";
+
 import { MobileTransactionGroup } from "@/components/transactions/mobile/MobileTransactionGroup";
 import { type TransactionDateGroup } from "@/lib/transactions.utils";
 import { Category, Transaction } from "@/types";
+
 import { MobileLoadingSkeleton } from "../MobileLoadingSkeleton";
 
 type MobileTransactionListProps = {

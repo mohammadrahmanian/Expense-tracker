@@ -1,4 +1,7 @@
 import React from "react";
+
+import { ChevronDown } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -7,11 +10,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
-  useCurrency,
-  currencySymbols,
   type Currency,
+  currencySymbols,
+  useCurrency,
 } from "@/contexts/CurrencyContext";
-import { ChevronDown } from "lucide-react";
 
 export const CurrencySwitcher: React.FC = () => {
   const { currency, setCurrency } = useCurrency();

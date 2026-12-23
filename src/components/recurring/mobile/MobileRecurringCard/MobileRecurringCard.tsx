@@ -1,11 +1,14 @@
+import { type FC } from "react";
+
+import { Link } from "react-router-dom";
+
 import { RecurringActionsMenu } from "@/components/recurring/RecurringActionsMenu";
 import { RecurringFrequencyPill } from "@/components/recurring/RecurringFrequencyPill";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { STATUS_BADGE } from "@/lib/recurring-transactions.utils";
 import type { Category, RecurringStatus, RecurringTransaction } from "@/types";
-import { type FC } from "react";
-import { Link } from "react-router-dom";
+
 import { MobileRecurringCardTopRow } from "./MobileRecurringCardTopRow";
 
 type MobileRecurringCardProps = {

@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { endOfMonth, startOfMonth } from "date-fns";
-import { transactionsService } from "@/services/api";
+
 import { queryKeys } from "@/lib/query-keys";
+import { transactionsService } from "@/services/api";
 import type { Transaction } from "@/types";
 
 /** Sum of amounts and transaction count per category for the current local month. */

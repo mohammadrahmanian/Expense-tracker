@@ -6,8 +6,10 @@
  */
 
 import { toast } from "sonner";
-import { ErrorType, ErrorContext, CategorizedError } from "@/types/errors";
+
 import { ERROR_MESSAGES } from "@/constants/error-messages";
+import { CategorizedError, ErrorContext, ErrorType } from "@/types/errors";
+
 import {
   categorizeError,
   extractBackendMessage,

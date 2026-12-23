@@ -1,12 +1,13 @@
 import { type FC } from "react";
-import { useForm } from "react-hook-form";
+
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { useForm } from "react-hook-form";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
+import { z } from "zod";
 
-import { AuthLayout } from "@/components/layouts/AuthLayout";
 import { AuthRedirect } from "@/components/AuthRedirect";
+import { AuthLayout } from "@/components/layouts/AuthLayout";
 import { useAuth } from "@/contexts/AuthContext";
 import { isSafeReturnTo } from "@/lib/oauth.utils";
 

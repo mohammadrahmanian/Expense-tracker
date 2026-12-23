@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { oauthService } from "@/services/api";
+
 import { queryKeys } from "@/lib/query-keys";
+import { oauthService } from "@/services/api";
 
 /**
  * Hook for fetching OAuth consent details for a pending authorization request.

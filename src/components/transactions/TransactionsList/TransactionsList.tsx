@@ -1,15 +1,17 @@
 import { type FC } from "react";
-import { TransactionTabFilterBar } from "@/components/transactions/TransactionTabFilterBar";
+
 import { TransactionsPagination } from "@/components/transactions/TransactionsPagination";
+import { TransactionTabFilterBar } from "@/components/transactions/TransactionTabFilterBar";
 import { Card } from "@/components/ui/card";
 import {
   type DateFilterProps,
-  type SearchProps,
-  type TypeFilterProps,
-  type SortProps,
   type PaginationProps,
+  type SearchProps,
+  type SortProps,
+  type TypeFilterProps,
 } from "@/lib/transactions.utils";
 import { Category, Transaction } from "@/types";
+
 import { LoadingSkeleton } from "./LoadingSkeleton";
 import { TransactionsListContent } from "./TransactionsListContent";
 import { TransactionsListStatus } from "./TransactionsListStatus";

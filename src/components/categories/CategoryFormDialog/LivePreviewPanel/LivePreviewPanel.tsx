@@ -1,8 +1,11 @@
 import { type FC } from "react";
+
+import { Eye, Folder, Info, MoreHorizontal } from "lucide-react";
+
 import { Card } from "@/components/ui/card";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import { Category } from "@/types";
-import { Eye, Folder, Info, MoreHorizontal } from "lucide-react";
+
 import { getCategoryIcon } from "../CategoryFormDialog.constants";
 
 type LivePreviewPanelProps = {

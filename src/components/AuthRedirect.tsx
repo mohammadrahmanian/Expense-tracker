@@ -1,5 +1,7 @@
 import React from "react";
+
 import { Navigate, useSearchParams } from "react-router-dom";
+
 import { useAuth } from "@/contexts/AuthContext";
 import { isSafeReturnTo } from "@/lib/oauth.utils";
 

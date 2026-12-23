@@ -1,7 +1,8 @@
 import { type FC } from "react";
-import type { Category } from "@/types";
-import type { MonthlyCategoryTotals } from "@/hooks/queries/useMonthlyCategoryTotals";
+
 import { CategoryCard } from "@/components/categories/CategoryCard";
+import type { MonthlyCategoryTotals } from "@/hooks/queries/useMonthlyCategoryTotals";
+import type { Category } from "@/types";
 
 type CategoryCardGridProps = {
   categories: Category[];

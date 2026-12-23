@@ -1,4 +1,8 @@
-import { useState, useEffect, type FC } from "react";
+import { type FC, useEffect, useState } from "react";
+
+import { format, isValid, parse } from "date-fns";
+import { CalendarIcon } from "lucide-react";
+
 import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,8 +12,6 @@ import {
   PopoverContent,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { format, parse, isValid } from "date-fns";
-import { CalendarIcon } from "lucide-react";
 
 const DATE_FORMAT = "dd/MM/yyyy";
 

@@ -1,3 +1,7 @@
+import { type FC } from "react";
+
+import { ChevronRight, LogOut } from "lucide-react";
+
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -7,8 +11,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/contexts/AuthContext";
 import { cn } from "@/lib/utils";
-import { ChevronRight, LogOut } from "lucide-react";
-import { type FC } from "react";
 
 const getInitials = (name: string) => {
   const parts = name.trim().split(" ");

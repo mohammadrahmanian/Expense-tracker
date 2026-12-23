@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import { Button } from "@/components/ui/button";
 
 type ReportsErrorAlertProps = {

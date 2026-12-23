@@ -1,6 +1,8 @@
+import { type FC } from "react";
+
 import { Card } from "@/components/ui/card";
 import { useCurrency } from "@/contexts/CurrencyContext";
-import { type FC } from "react";
+
 import {
   getAmountStatTitle,
   getAmountStatValueClassName,

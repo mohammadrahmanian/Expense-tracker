@@ -1,7 +1,9 @@
 import { type FC } from "react";
+
+import type { Category, RecurringStatus, RecurringTransaction } from "@/types";
+
 import { RecurringDetailHeroDesktop } from "./RecurringDetailHeroDesktop";
 import { RecurringDetailHeroMobile } from "./RecurringDetailHeroMobile";
-import type { Category, RecurringStatus, RecurringTransaction } from "@/types";
 
 type RecurringDetailHeroProps = {
   transaction: RecurringTransaction;

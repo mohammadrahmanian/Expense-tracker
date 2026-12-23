@@ -1,7 +1,10 @@
 import { FC } from "react";
-import { cn } from "@/lib/utils";
+
 import { ChevronLeft, ChevronRight, Settings } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+
+import { cn } from "@/lib/utils";
+
 import {
   DashboardSidebarProps,
   NavigationItem,

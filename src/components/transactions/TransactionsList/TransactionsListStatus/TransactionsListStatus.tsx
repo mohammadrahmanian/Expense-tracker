@@ -1,6 +1,8 @@
 import { type FC } from "react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
 import { AlertCircle } from "lucide-react";
+
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 type TransactionsListStatusProps = {
   hasError: boolean;

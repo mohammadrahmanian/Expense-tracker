@@ -1,4 +1,7 @@
 import { type FC } from "react";
+
+import { Search, X } from "lucide-react";
+
 import { DateRangeDropdown } from "@/components/transactions/DateRangeDropdown";
 import { Input } from "@/components/ui/input";
 import {
@@ -13,7 +16,6 @@ import {
   type SearchProps,
 } from "@/lib/transactions.utils";
 import { Category } from "@/types";
-import { Search, X } from "lucide-react";
 
 type TransactionTabFilterControlsProps = {
   search: SearchProps;

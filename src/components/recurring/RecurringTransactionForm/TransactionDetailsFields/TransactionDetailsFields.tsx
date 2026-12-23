@@ -1,11 +1,14 @@
 import { type FC } from "react";
+
+import { UseFormReturn } from "react-hook-form";
+
 import { CategorySelect } from "@/components/shared/CategorySelect";
 import { FormInput } from "@/components/shared/FormInput";
 import { Category } from "@/types";
-import { UseFormReturn } from "react-hook-form";
+
 import { RecurringTransactionFormValues } from "../RecurringTransactionForm.types";
-import { TypeSegmentField } from "./TypeSegmentField";
 import { ControlledAmountField } from "./ControlledAmountField";
+import { TypeSegmentField } from "./TypeSegmentField";
 
 type TransactionDetailsFieldsProps = {
   form: UseFormReturn<RecurringTransactionFormValues>;
@@ -53,7 +56,9 @@ export const TransactionDetailsFields: FC<TransactionDetailsFieldsProps> = ({
       </div>
       <CategorySelect
         value={watch("categoryId")}
-        onChange={(value) => setValue("categoryId", value, { shouldValidate: true })}
+        onChange={(value) =>
+          setValue("categoryId", value, { shouldValidate: true })
+        }
         categories={filteredCategories}
         error={errors.categoryId?.message}
         required

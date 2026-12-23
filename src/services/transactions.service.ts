@@ -1,6 +1,7 @@
-import { Transaction } from "@/types";
-import { apiClient } from "./api-client";
 import { handleApiError } from "@/lib/error-handling";
+import { Transaction } from "@/types";
+
+import { apiClient } from "./api-client";
 
 export const transactionsService = {
   getAll: async (params?: {

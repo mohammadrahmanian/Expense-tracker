@@ -1,7 +1,9 @@
 import { type FC } from "react";
+
+import { format } from "date-fns";
+
 import { TransactionTypeIcon } from "@/components/transactions/TransactionTypeIcon";
 import { cn } from "@/lib/utils";
-import { format } from "date-fns";
 import { type Category, type Transaction } from "@/types";
 
 type RecentTransactionItemProps = {

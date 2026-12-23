@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import { MobileTransactionRow } from "@/components/transactions/mobile/MobileTransactionRow";
 import {
   getCategoryById,
