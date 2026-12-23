@@ -1,9 +1,11 @@
 export interface User {
   id: string;
   email: string;
-  name: string;
-  createdAt: Date;
+  name?: string;
+  createdAt?: Date;
 }
+
+export type AuthResponse = { user: User };
 
 export interface Category {
   id: string;
