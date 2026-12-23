@@ -195,6 +195,16 @@ export const useTransactionFilters = () => {
     () => buildInfiniteQueryParams(state, new Date(currentDay)),
     [state, currentDay],
   );
+
+  // A new day can change the date range of a preset. Go back to page 1 during
+  // render, so no request uses the old page with the new range.
+  const dateRange = `${queryParams.fromDate}/${queryParams.toDate}`;
+  const [prevDateRange, setPrevDateRange] = useState(dateRange);
+  if (dateRange !== prevDateRange) {
+    setPrevDateRange(dateRange);
+    dispatch({ type: "SET_CURRENT_PAGE", payload: 1 });
+  }
+
   const activeFilters = hasActiveFilters(state);
 
   const dateFilterProps: DateFilterProps = useMemo(
