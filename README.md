@@ -94,6 +94,8 @@ The application will be available at `http://localhost:8080`
 - `npm run typecheck` - Run TypeScript type checking
 - `npm run test` - Run tests
 - `npm run format.fix` - Format code with Prettier
+- `npm run lint` - Run ESLint, which includes Prettier
+- `npm run lint.fix` - Fix ESLint and Prettier problems automatically
 
 ## Testing
 
