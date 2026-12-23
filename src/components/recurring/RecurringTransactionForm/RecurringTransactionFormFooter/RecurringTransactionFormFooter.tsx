@@ -1,5 +1,7 @@
 import { type FC, type ReactNode } from "react";
+
 import { Loader2 } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 
 type RecurringTransactionFormFooterProps = {
@@ -13,7 +15,14 @@ type RecurringTransactionFormFooterProps = {
 
 export const RecurringTransactionFormFooter: FC<
   RecurringTransactionFormFooterProps
-> = ({ layout, mode, isPending, isCategoriesLoading, onCancel, firstOccurrenceNote }) => {
+> = ({
+  layout,
+  mode,
+  isPending,
+  isCategoriesLoading,
+  onCancel,
+  firstOccurrenceNote,
+}) => {
   const pendingLabel = mode === "edit" ? "Saving..." : "Creating...";
   const isDisabled = isPending || isCategoriesLoading;
 

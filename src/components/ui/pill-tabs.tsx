@@ -1,4 +1,5 @@
 import { type ButtonHTMLAttributes, type FC, type HTMLAttributes } from "react";
+
 import { cn } from "@/lib/utils";
 
 const PillTabsList: FC<HTMLAttributes<HTMLDivElement>> = ({
@@ -40,4 +41,4 @@ const PillTabsItem: FC<PillTabsItemProps> = ({
   </button>
 );
 
-export { PillTabsList, PillTabsItem };
+export { PillTabsItem, PillTabsList };

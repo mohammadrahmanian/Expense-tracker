@@ -1,7 +1,9 @@
 import { type FC } from "react";
+
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+
 import { Label } from "@/components/ui/label";
 import { Segment, SegmentItem, SegmentList } from "@/components/ui/segment";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 type TypeSegmentFieldProps = {
   value: "INCOME" | "EXPENSE";
@@ -14,7 +16,10 @@ export const TypeSegmentField: FC<TypeSegmentFieldProps> = ({
 }) => (
   <div className="space-y-2">
     <Label>Transaction type</Label>
-    <Segment value={value} onValueChange={(v) => onChange(v as "INCOME" | "EXPENSE")}>
+    <Segment
+      value={value}
+      onValueChange={(v) => onChange(v as "INCOME" | "EXPENSE")}
+    >
       <SegmentList className="h-11">
         <SegmentItem value="EXPENSE" variant="gold" className="h-full gap-1.5">
           <ArrowDownRight className="h-4 w-4" aria-hidden />

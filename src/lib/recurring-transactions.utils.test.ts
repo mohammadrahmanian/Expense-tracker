@@ -1,5 +1,8 @@
 import { startOfDay } from "date-fns";
 import { afterEach, describe, expect, it } from "vitest";
+
+import type { RecurringTransaction } from "@/types";
+
 import {
   countOccurrencesUntil,
   formatNextRunRelative,
@@ -7,7 +10,6 @@ import {
   getRecurringStatus,
   parseRecurringDate,
 } from "./recurring-transactions.utils";
-import type { RecurringTransaction } from "@/types";
 
 describe("getNextOccurrences", () => {
   const from = new Date(2026, 0, 1); // 2026-01-01, a Thursday
@@ -139,7 +141,9 @@ describe("formatNextRunRelative", () => {
 
   it("falls back to a distance string computed against `now` for farther dates", () => {
     expect(formatNextRunRelative(new Date(2026, 0, 18), now)).toBe("in 3 days");
-    expect(formatNextRunRelative(new Date(2026, 0, 10), now)).toBe("5 days ago");
+    expect(formatNextRunRelative(new Date(2026, 0, 10), now)).toBe(
+      "5 days ago",
+    );
   });
 });
 
