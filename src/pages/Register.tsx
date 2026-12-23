@@ -1,15 +1,17 @@
 import React from "react";
-import { useForm } from "react-hook-form";
+
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
+import { z } from "zod";
+
+import { AuthRedirect } from "@/components/AuthRedirect";
+import { AuthLayout } from "@/components/layouts/AuthLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { AuthLayout } from "@/components/layouts/AuthLayout";
-import { AuthRedirect } from "@/components/AuthRedirect";
 import { useAuth } from "@/contexts/AuthContext";
-import { toast } from "sonner";
 
 const registerSchema = z
   .object({
@@ -42,7 +44,7 @@ const Register: React.FC = () => {
       await registerUser(data.email, data.password, data.name);
       toast.success("Account created successfully!");
       navigate("/dashboard");
-    } catch (error) {
+    } catch {
       // Error toast already shown by AuthContext via handleApiError
     }
   };

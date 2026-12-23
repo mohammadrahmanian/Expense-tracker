@@ -1,16 +1,17 @@
 import {
-  startOfDay,
   endOfDay,
-  startOfWeek,
-  endOfWeek,
-  startOfMonth,
   endOfMonth,
-  subDays,
-  subMonths,
+  endOfWeek,
   format,
   isToday,
   isYesterday,
+  startOfDay,
+  startOfMonth,
+  startOfWeek,
+  subDays,
+  subMonths,
 } from "date-fns";
+
 import { Category, Transaction } from "@/types";
 
 export type DatePreset =
@@ -79,8 +80,8 @@ export type PaginationProps = {
 
 export const computeDateRange = (
   preset: DatePreset,
+  now: Date = new Date(),
 ): { start: Date | undefined; end: Date | undefined } => {
-  const now = new Date();
   switch (preset) {
     case "today":
       return { start: startOfDay(now), end: endOfDay(now) };
@@ -106,11 +107,12 @@ export const computeDateRange = (
 
 const resolveDateRange = (
   state: TransactionFilterState,
+  now: Date,
 ): { start: Date | undefined; end: Date | undefined } => {
   if (state.startDate || state.endDate) {
     return { start: state.startDate, end: state.endDate };
   }
-  return computeDateRange(state.datePreset);
+  return computeDateRange(state.datePreset, now);
 };
 
 const formatDateBoundaries = (
@@ -131,7 +133,10 @@ const formatDateBoundaries = (
   return result;
 };
 
-export const buildQueryParams = (state: TransactionFilterState) => {
+export const buildQueryParams = (
+  state: TransactionFilterState,
+  now: Date = new Date(),
+) => {
   const params: {
     sort: "date" | "amount";
     order: "asc" | "desc";
@@ -157,13 +162,16 @@ export const buildQueryParams = (state: TransactionFilterState) => {
   if (state.minAmount !== undefined) params.minAmount = state.minAmount;
   if (state.maxAmount !== undefined) params.maxAmount = state.maxAmount;
 
-  const { start, end } = resolveDateRange(state);
+  const { start, end } = resolveDateRange(state, now);
   Object.assign(params, formatDateBoundaries(start, end));
 
   return params;
 };
 
-export const buildInfiniteQueryParams = (state: TransactionFilterState) => {
+export const buildInfiniteQueryParams = (
+  state: TransactionFilterState,
+  now: Date = new Date(),
+) => {
   const params: {
     sort: "date" | "amount";
     order: "asc" | "desc";
@@ -185,7 +193,7 @@ export const buildInfiniteQueryParams = (state: TransactionFilterState) => {
   if (state.minAmount !== undefined) params.minAmount = state.minAmount;
   if (state.maxAmount !== undefined) params.maxAmount = state.maxAmount;
 
-  const { start, end } = resolveDateRange(state);
+  const { start, end } = resolveDateRange(state, now);
   Object.assign(params, formatDateBoundaries(start, end));
 
   return params;

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, { createContext, ReactNode, useContext, useState } from "react";
 
 export type Currency = "USD" | "EUR";
 
@@ -37,7 +37,7 @@ export const CurrencyProvider: React.FC<CurrencyProviderProps> = ({
     try {
       const savedCurrency = localStorage.getItem("currency") as Currency;
       return savedCurrency || "USD";
-    } catch (error) {
+    } catch {
       // Fallback to USD if localStorage is unavailable (e.g., private browsing)
       return "USD";
     }
@@ -54,7 +54,7 @@ export const CurrencyProvider: React.FC<CurrencyProviderProps> = ({
     setCurrency(newCurrency);
     try {
       localStorage.setItem("currency", newCurrency);
-    } catch (error) {
+    } catch {
       // Silently fail if localStorage is unavailable (e.g., private browsing)
       // The currency state is still updated in memory
     }

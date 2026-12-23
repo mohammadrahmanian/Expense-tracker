@@ -1,8 +1,10 @@
+import { startOfDay } from "date-fns";
+import { toast } from "sonner";
+
 import { parseAmount } from "@/lib/amount-utils";
 import { parseRecurringDate } from "@/lib/recurring-transactions.utils";
 import { RecurringTransaction } from "@/types";
-import { startOfDay } from "date-fns";
-import { toast } from "sonner";
+
 import { RecurringTransactionFormValues } from "./RecurringTransactionForm.types";
 
 export function getEditDefaultValues(
@@ -102,7 +104,10 @@ export function buildUpdatePayload(
 }
 
 type CreateSubmitHandlerDeps = {
-  createMutate: (data: any, options: { onSuccess: () => void }) => void;
+  createMutate: (
+    data: ReturnType<typeof buildCreatePayload>,
+    options: { onSuccess: () => void },
+  ) => void;
   onSuccess: () => void;
 };
 
