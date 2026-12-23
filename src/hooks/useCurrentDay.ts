@@ -2,13 +2,11 @@ import { useEffect, useState } from "react";
 
 import { addDays, startOfDay } from "date-fns";
 
-const getCurrentDay = () => startOfDay(new Date()).getTime();
+const getDayStart = (date: Date) => startOfDay(date).getTime();
 
-const getMsUntilNextDay = () => {
-  const now = new Date();
-  // Use calendar days: a day has 23 or 25 hours when the clocks change.
-  return startOfDay(addDays(now, 1)).getTime() - now.getTime();
-};
+// Use calendar days: a day has 23 or 25 hours when the clocks change.
+const getMsUntilNextDay = (now: Date) =>
+  getDayStart(addDays(now, 1)) - now.getTime();
 
 /**
  * Returns the start of the current local day as a timestamp. The value changes
@@ -16,15 +14,17 @@ const getMsUntilNextDay = () => {
  * run late after the device sleeps.
  */
 export const useCurrentDay = (): number => {
-  const [currentDay, setCurrentDay] = useState(getCurrentDay);
+  const [currentDay, setCurrentDay] = useState(() => getDayStart(new Date()));
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
 
     const update = () => {
+      // Read the clock once, so midnight cannot fall between the two values.
+      const now = new Date();
       clearTimeout(timer);
-      setCurrentDay(getCurrentDay());
-      timer = setTimeout(update, getMsUntilNextDay());
+      setCurrentDay(getDayStart(now));
+      timer = setTimeout(update, getMsUntilNextDay(now));
     };
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") update();
