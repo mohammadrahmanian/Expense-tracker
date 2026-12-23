@@ -57,6 +57,18 @@ describe("useCurrentDay", () => {
     expect(result.current).toBe(day(2026, 12, 24));
   });
 
+  it("updates within a minute when the time zone changes in focus", () => {
+    vi.stubEnv("TZ", "UTC");
+    vi.setSystemTime(new Date("2026-12-23T22:00:00Z"));
+    const { result } = renderHook(() => useCurrentDay());
+    expect(result.current).toBe(Date.parse("2026-12-23T00:00:00Z"));
+
+    // It is already 24 December in Karachi (UTC+5).
+    vi.stubEnv("TZ", "Asia/Karachi");
+    act(() => void vi.advanceTimersByTime(60_000));
+    expect(result.current).toBe(Date.parse("2026-12-24T00:00:00+05:00"));
+  });
+
   it("removes the timer on unmount", () => {
     const { unmount } = renderHook(() => useCurrentDay());
     unmount();

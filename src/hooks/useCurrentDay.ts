@@ -4,6 +4,8 @@ import { addDays, startOfDay } from "date-fns";
 
 const getDayStart = (date: Date) => startOfDay(date).getTime();
 
+const MAX_CHECK_DELAY_MS = 60_000;
+
 // Use calendar days: a day has 23 or 25 hours when the clocks change.
 const getMsUntilNextDay = (now: Date) =>
   getDayStart(addDays(now, 1)) - now.getTime();
@@ -24,7 +26,12 @@ export const useCurrentDay = (): number => {
       const now = new Date();
       clearTimeout(timer);
       setCurrentDay(getDayStart(now));
-      timer = setTimeout(update, getMsUntilNextDay(now));
+      // Check at least once a minute, because the time zone can change while
+      // the app stays in focus.
+      timer = setTimeout(
+        update,
+        Math.min(getMsUntilNextDay(now), MAX_CHECK_DELAY_MS),
+      );
     };
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") update();
