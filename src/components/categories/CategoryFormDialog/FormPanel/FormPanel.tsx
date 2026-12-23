@@ -1,5 +1,15 @@
 import { type FC, type FormEvent } from "react";
+
+import type {
+  FieldErrors,
+  UseFormRegister,
+  UseFormSetValue,
+  UseFormWatch,
+} from "react-hook-form";
+
 import { Button } from "@/components/ui/button";
+import type { Category } from "@/types";
+
 import type { CategoryFormData } from "../CategoryFormDialog.types";
 import { ColorPicker } from "../ColorPicker";
 import { IconPicker } from "../IconPicker";
@@ -7,13 +17,6 @@ import { MonthlyBudgetField } from "../MonthlyBudgetField";
 import { NameField } from "../NameField";
 import { ParentSelect } from "../ParentSelect";
 import { TypeSegment } from "../TypeSegment";
-import type { Category } from "@/types";
-import type {
-  FieldErrors,
-  UseFormRegister,
-  UseFormSetValue,
-  UseFormWatch,
-} from "react-hook-form";
 
 type FormPanelProps = {
   editingCategory?: Category;

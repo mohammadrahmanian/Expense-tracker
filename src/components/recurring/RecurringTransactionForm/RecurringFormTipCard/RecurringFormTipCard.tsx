@@ -1,5 +1,7 @@
 import { type FC } from "react";
+
 import { Lightbulb } from "lucide-react";
+
 import { Card } from "@/components/ui/card";
 
 export const RecurringFormTipCard: FC = () => (

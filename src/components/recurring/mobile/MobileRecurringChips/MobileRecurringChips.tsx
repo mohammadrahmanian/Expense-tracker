@@ -1,9 +1,10 @@
+import { type FC } from "react";
+
 import { PillTabsItem, PillTabsList } from "@/components/ui/pill-tabs";
 import type {
   StatusFilterProps,
   TypeFilterProps,
 } from "@/lib/recurring-transactions.utils";
-import { type FC } from "react";
 
 type MobileRecurringChipsProps = {
   statusFilter: StatusFilterProps;

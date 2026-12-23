@@ -1,5 +1,6 @@
-import type { LucideIcon } from "lucide-react";
 import { type FC } from "react";
+
+import type { LucideIcon } from "lucide-react";
 
 type CategoryIconWrapProps = {
   color: string;

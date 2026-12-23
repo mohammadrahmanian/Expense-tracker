@@ -1,11 +1,14 @@
 import { type FC } from "react";
+
+import { UseFormReturn } from "react-hook-form";
+
 import { AmountField } from "@/components/shared/AmountField";
 import { CategorySelect } from "@/components/shared/CategorySelect";
 import { DateSelect } from "@/components/shared/DateSelect";
 import { FormInput } from "@/components/shared/FormInput";
 import { TypeSelect } from "@/components/shared/TypeSelect";
-import { UseFormReturn } from "react-hook-form";
 import { Category } from "@/types";
+
 import { TransactionFormData } from "../TransactionForm.types";
 
 type BasicInfoFieldsProps = {

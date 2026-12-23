@@ -1,6 +1,7 @@
-import { RecurringTransaction } from "@/types";
-import { apiClient } from "./api-client";
 import { handleApiError } from "@/lib/error-handling";
+import { RecurringTransaction } from "@/types";
+
+import { apiClient } from "./api-client";
 
 export const recurringTransactionsService = {
   getAll: async (): Promise<RecurringTransaction[]> => {

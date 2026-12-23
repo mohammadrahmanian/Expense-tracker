@@ -1,10 +1,13 @@
+import { type FC, useMemo } from "react";
+
+import { useTheme } from "next-themes";
+
 import { ComponentErrorBoundary } from "@/components/ErrorBoundary";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { HighchartsContainer } from "@/components/ui/highcharts-chart";
 import { Skeleton } from "@/components/ui/skeleton";
 import { type MonthlyData } from "@/types";
-import { useTheme } from "next-themes";
-import { useMemo, type FC } from "react";
+
 import { getIncomeVsExpensesOptions } from "./IncomeVsExpensesChart.utils";
 
 type IncomeVsExpensesChartProps = {

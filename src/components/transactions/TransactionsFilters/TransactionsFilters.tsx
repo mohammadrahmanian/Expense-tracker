@@ -1,4 +1,8 @@
 import { type FC } from "react";
+
+import { Filter, Search } from "lucide-react";
+
+import { DateSelect } from "@/components/shared/DateSelect";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -9,9 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DateSelect } from "@/components/shared/DateSelect";
 import { Category } from "@/types";
-import { Filter, Search } from "lucide-react";
 
 type TransactionsFiltersProps = {
   searchTerm: string;

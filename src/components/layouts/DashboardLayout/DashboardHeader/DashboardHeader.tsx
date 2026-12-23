@@ -1,9 +1,12 @@
 import { type FC } from "react";
-import { useAuth } from "@/contexts/AuthContext";
+
 import { format } from "date-fns";
 import { Bell } from "lucide-react";
 import { useLocation } from "react-router-dom";
+
 import { PageHeader } from "@/components/ui/page-header";
+import { useAuth } from "@/contexts/AuthContext";
+
 import { getPageDescription, getPageTitle } from "../DashboardLayout.utils";
 import { CurrencySwitcher } from "./CurrencySwitcher";
 

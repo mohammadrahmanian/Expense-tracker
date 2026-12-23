@@ -1,5 +1,6 @@
 import { handleApiError } from "@/lib/error-handling";
 import { OAuthConsentInfo, OAuthDecisionResponse } from "@/types";
+
 import { oauthClient } from "./oauth-client";
 
 export const oauthService = {

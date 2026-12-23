@@ -1,5 +1,7 @@
 import { type FC } from "react";
+
 import { Repeat } from "lucide-react";
+
 import { formatFrequencyLabel } from "@/lib/recurring-transactions.utils";
 import type { RecurringTransaction } from "@/types";
 

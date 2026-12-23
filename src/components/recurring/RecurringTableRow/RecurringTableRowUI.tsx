@@ -1,18 +1,21 @@
 import { type FC } from "react";
+
 import { format } from "date-fns";
-import { TableCell, TableRow } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
+import type { LucideIcon } from "lucide-react";
+
 import { RecurringActionsMenu } from "@/components/recurring/RecurringActionsMenu";
 import { RecurringFrequencyPill } from "@/components/recurring/RecurringFrequencyPill";
-import { RecurringTableNameCell } from "./RecurringTableNameCell";
+import { Badge } from "@/components/ui/badge";
+import { TableCell, TableRow } from "@/components/ui/table";
 import {
   formatNextRunRelative,
   parseRecurringDate,
   STATUS_BADGE,
 } from "@/lib/recurring-transactions.utils";
 import { cn } from "@/lib/utils";
-import type { LucideIcon } from "lucide-react";
 import type { RecurringStatus, RecurringTransaction } from "@/types";
+
+import { RecurringTableNameCell } from "./RecurringTableNameCell";
 
 type RecurringTableRowUIProps = {
   transaction: RecurringTransaction;

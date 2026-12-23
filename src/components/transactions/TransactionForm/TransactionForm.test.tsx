@@ -1,8 +1,10 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
 import { renderWithProviders, userEvent } from "@/test/test-utils";
-import { TransactionForm } from "./TransactionForm";
 import { Transaction } from "@/types";
+
+import { TransactionForm } from "./TransactionForm";
 
 vi.mock("@/components/ui/responsive-dialog", () => ({
   ResponsiveDialogHeader: ({

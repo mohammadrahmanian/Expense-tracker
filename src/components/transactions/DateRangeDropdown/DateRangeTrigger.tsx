@@ -1,7 +1,9 @@
-import { forwardRef, type ButtonHTMLAttributes } from "react";
+import { type ButtonHTMLAttributes, forwardRef } from "react";
+
+import { Calendar, ChevronDown, ChevronUp } from "lucide-react";
+
 import { DatePreset } from "@/lib/transactions.utils";
 import { cn } from "@/lib/utils";
-import { Calendar, ChevronDown, ChevronUp } from "lucide-react";
 
 type DateRangeTriggerProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant: "default" | "pill";

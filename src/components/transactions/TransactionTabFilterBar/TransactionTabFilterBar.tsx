@@ -1,5 +1,5 @@
 import { type FC } from "react";
-import { TransactionTabFilterControls } from "./TransactionTabFilterControls";
+
 import {
   type DateFilterProps,
   type SearchProps,
@@ -7,6 +7,8 @@ import {
 } from "@/lib/transactions.utils";
 import { cn } from "@/lib/utils";
 import { Category } from "@/types";
+
+import { TransactionTabFilterControls } from "./TransactionTabFilterControls";
 
 const TABS: { value: TypeFilterProps["typeFilter"]; label: string }[] = [
   { value: "all", label: "All" },

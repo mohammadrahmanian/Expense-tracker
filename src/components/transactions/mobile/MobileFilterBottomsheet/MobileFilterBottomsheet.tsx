@@ -1,13 +1,15 @@
-import { useCallback, useEffect, useState, type FC } from "react";
+import { type FC, useCallback, useEffect, useState } from "react";
+
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
-import { Category } from "@/types";
-import type { TransactionFilterState } from "@/lib/transactions.utils";
 import type { BulkFilterPayload } from "@/hooks/useTransactionFilters";
+import type { TransactionFilterState } from "@/lib/transactions.utils";
+import { Category } from "@/types";
+
 import { FilterBottomsheetContent } from "./FilterBottomsheetContent";
 import {
   type DraftFilterState,
-  toSortOption,
   fromSortOption,
+  toSortOption,
 } from "./FilterBottomsheetContent.utils";
 
 type MobileFilterBottomsheetProps = {

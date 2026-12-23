@@ -1,3 +1,7 @@
+import { type FC } from "react";
+
+import { Edit, MoreVertical, Trash2 } from "lucide-react";
+
 import { getCategoryIcon } from "@/components/categories/CategoryFormDialog/CategoryFormDialog.constants";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -8,8 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { Category } from "@/types";
-import { Edit, MoreVertical, Trash2 } from "lucide-react";
-import { type FC } from "react";
+
 import { CategoryIconWrap } from "./CategoryIconWrap";
 import { CategoryTotals } from "./CategoryTotals";
 

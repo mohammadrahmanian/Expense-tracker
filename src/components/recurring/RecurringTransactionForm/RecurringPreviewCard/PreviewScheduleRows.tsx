@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import { Infinity as InfinityIcon, Repeat } from "lucide-react";
 
 type PreviewScheduleRowsProps = {

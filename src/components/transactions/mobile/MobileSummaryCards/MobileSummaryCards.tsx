@@ -1,6 +1,8 @@
 import { type FC, type ReactNode } from "react";
-import { Skeleton } from "@/components/ui/skeleton";
+
 import { ArrowDownLeft, ArrowUpRight, Wallet } from "lucide-react";
+
+import { Skeleton } from "@/components/ui/skeleton";
 
 type MobileSummaryCardsProps = {
   totalIncome: number;

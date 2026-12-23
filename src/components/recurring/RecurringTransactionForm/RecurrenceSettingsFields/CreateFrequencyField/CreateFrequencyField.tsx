@@ -1,4 +1,7 @@
 import { type FC } from "react";
+
+import { UseFormReturn } from "react-hook-form";
+
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -8,7 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { UseFormReturn } from "react-hook-form";
+
 import { RecurringTransactionFormValues } from "../../RecurringTransactionForm.types";
 
 type CreateFrequencyFieldProps = {

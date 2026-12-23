@@ -1,17 +1,19 @@
-import { useState, type FC } from "react";
-import { MobileTransactionsHeader } from "@/components/transactions/mobile/MobileTransactionsHeader";
-import { MobileSearchBar } from "@/components/transactions/mobile/MobileSearchBar";
-import { MobilePillTabs } from "@/components/transactions/mobile/MobilePillTabs";
-import { MobileSummaryCards } from "@/components/transactions/mobile/MobileSummaryCards";
+import { type FC, useState } from "react";
+
 import { MobileFilterBottomsheet } from "@/components/transactions/mobile/MobileFilterBottomsheet";
+import { MobilePillTabs } from "@/components/transactions/mobile/MobilePillTabs";
+import { MobileSearchBar } from "@/components/transactions/mobile/MobileSearchBar";
+import { MobileSummaryCards } from "@/components/transactions/mobile/MobileSummaryCards";
+import { MobileTransactionsHeader } from "@/components/transactions/mobile/MobileTransactionsHeader";
+import type { BulkFilterPayload } from "@/hooks/useTransactionFilters";
 import {
   type DateFilterProps,
   type SearchProps,
   type TransactionFilterState,
   type TypeFilterProps,
 } from "@/lib/transactions.utils";
-import type { BulkFilterPayload } from "@/hooks/useTransactionFilters";
 import { Category, Transaction } from "@/types";
+
 import { MobileTransactionList } from "./MobileTransactionList";
 import type { MobileInfiniteData } from "./MobileTransactionsView.types";
 import { useInfiniteScroll } from "./useInfiniteScroll";

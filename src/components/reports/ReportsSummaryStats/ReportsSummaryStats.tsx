@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { type ReportsResponse } from "@/types";

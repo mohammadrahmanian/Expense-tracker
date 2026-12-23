@@ -1,9 +1,12 @@
 import { type FC } from "react";
+
 import { CalendarOff, Pause, Play, Trash2 } from "lucide-react";
+
 import { Card } from "@/components/ui/card";
-import { QuickActionsRow } from "./QuickActionsRow";
-import type { ActionRow } from "./QuickActionsCard.types";
 import type { RecurringStatus } from "@/types";
+
+import type { ActionRow } from "./QuickActionsCard.types";
+import { QuickActionsRow } from "./QuickActionsRow";
 
 type QuickActionsCardProps = {
   status: RecurringStatus;

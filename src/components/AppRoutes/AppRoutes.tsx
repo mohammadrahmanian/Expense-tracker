@@ -1,6 +1,9 @@
 import { type FC } from "react";
+
 import { Route, Routes } from "react-router-dom";
+
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+
 import { ROUTES } from "./AppRoutes.constants";
 import { PageBoundary } from "./PageBoundary";
 

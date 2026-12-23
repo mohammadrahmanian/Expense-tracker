@@ -1,7 +1,10 @@
 import { type FC } from "react";
-import { cn } from "@/lib/utils";
+
 import { PiggyBank, TrendingDown, TrendingUp, Wallet } from "lucide-react";
+
+import { cn } from "@/lib/utils";
 import { type DashboardStats } from "@/types";
+
 import { StatCard } from "./StatCard";
 import { formatMonthOverMonthPercentChange } from "./StatsCards.utils";
 

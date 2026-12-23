@@ -1,11 +1,22 @@
 import { type FC } from "react";
-import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+
+import {
+  Navigate,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
+
 import { AuthLayout } from "@/components/layouts/AuthLayout";
 import { OAuthConsentContent } from "@/components/oauth/OAuthConsentContent";
 import { useAuth } from "@/contexts/AuthContext";
 import { useOAuthDecision } from "@/hooks/mutations/useOAuthDecision";
 import { useOAuthConsentInfo } from "@/hooks/queries/useOAuthConsentInfo";
-import { buildLoginRedirect, getErrorCode, getErrorStatus } from "@/lib/oauth.utils";
+import {
+  buildLoginRedirect,
+  getErrorCode,
+  getErrorStatus,
+} from "@/lib/oauth.utils";
 
 const OAuthConsent: FC = () => {
   const [searchParams] = useSearchParams();

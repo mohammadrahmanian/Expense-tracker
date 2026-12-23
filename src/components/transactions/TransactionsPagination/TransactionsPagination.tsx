@@ -1,4 +1,7 @@
-import { useMemo, type FC } from "react";
+import { type FC, useMemo } from "react";
+
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -8,7 +11,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type TransactionsPaginationProps = {
   currentPage: number;

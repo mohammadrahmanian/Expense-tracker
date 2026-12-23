@@ -1,14 +1,20 @@
 import { useEffect } from "react";
+
 import { useNavigate, useParams } from "react-router-dom";
+
 import { DashboardLayout } from "@/components/layouts/DashboardLayout";
 import { DeleteRecurringDialog } from "@/components/recurring/DeleteRecurringDialog";
 import { ToggleRecurringDialog } from "@/components/recurring/ToggleRecurringDialog";
-import { useRecurringTransactions } from "@/hooks/queries/useRecurringTransactions";
-import { useCategories } from "@/hooks/queries/useCategories";
 import { useCurrency } from "@/contexts/CurrencyContext";
-import { getCategoryById, getRecurringStatus } from "@/lib/recurring-transactions.utils";
-import { RecurringDetailPageHeader } from "./RecurringDetailPageHeader";
+import { useCategories } from "@/hooks/queries/useCategories";
+import { useRecurringTransactions } from "@/hooks/queries/useRecurringTransactions";
+import {
+  getCategoryById,
+  getRecurringStatus,
+} from "@/lib/recurring-transactions.utils";
+
 import { RecurringDetailBody } from "./RecurringDetailBody";
+import { RecurringDetailPageHeader } from "./RecurringDetailPageHeader";
 import { RecurringDetailSkeleton } from "./RecurringDetailSkeleton";
 import { useRecurringDetailDialogs } from "./useRecurringDetailDialogs";
 

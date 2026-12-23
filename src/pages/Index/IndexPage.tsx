@@ -1,10 +1,13 @@
 import { useEffect } from "react";
+
 import { useNavigate } from "react-router-dom";
+
 import { useAuth } from "@/contexts/AuthContext";
-import { HeroSection } from "./HeroSection";
-import { FeatureCards } from "./FeatureCards";
+
 import { CTASection } from "./CTASection";
+import { FeatureCards } from "./FeatureCards";
 import { FloatingShapes } from "./FloatingShapes";
+import { HeroSection } from "./HeroSection";
 
 export const Index = () => {
   const { user } = useAuth();

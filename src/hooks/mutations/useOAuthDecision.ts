@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+
 import { oauthService } from "@/services/api";
 
 type OAuthDecisionVariables = {

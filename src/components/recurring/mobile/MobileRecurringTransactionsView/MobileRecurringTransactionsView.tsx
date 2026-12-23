@@ -1,3 +1,5 @@
+import { type FC, useState } from "react";
+
 import { MobileRecurringCard } from "@/components/recurring/mobile/MobileRecurringCard";
 import { MobileRecurringChips } from "@/components/recurring/mobile/MobileRecurringChips";
 import { MobileRecurringFilterBottomsheet } from "@/components/recurring/mobile/MobileRecurringFilterBottomsheet";
@@ -16,7 +18,7 @@ import {
   getRecurringStatus,
 } from "@/lib/recurring-transactions.utils";
 import type { Category, RecurringTransaction } from "@/types";
-import { type FC, useState } from "react";
+
 import { MobileLoadingSkeleton } from "./MobileLoadingSkeleton";
 
 type Props = {

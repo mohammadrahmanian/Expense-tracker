@@ -1,4 +1,7 @@
 import { type FC } from "react";
+
+import { Folder } from "lucide-react";
+
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -8,7 +11,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Category } from "@/types";
-import { Folder } from "lucide-react";
 
 const TOP_VALUE = "__top__";
 

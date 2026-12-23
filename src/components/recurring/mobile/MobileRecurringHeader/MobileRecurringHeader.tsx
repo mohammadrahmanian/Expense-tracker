@@ -1,6 +1,8 @@
-import { Button } from "@/components/ui/button";
-import { Plus, SlidersHorizontal } from "lucide-react";
 import { type FC } from "react";
+
+import { Plus, SlidersHorizontal } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 
 type MobileRecurringHeaderProps = {
   totalAllCount: number;

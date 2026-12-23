@@ -1,6 +1,9 @@
 import { type FC } from "react";
+
 import { ChevronRight } from "lucide-react";
+
 import { cn } from "@/lib/utils";
+
 import type { ActionRow } from "./QuickActionsCard.types";
 
 type QuickActionsRowProps = { row: ActionRow };

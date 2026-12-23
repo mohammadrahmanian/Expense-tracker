@@ -1,11 +1,12 @@
 import { type FC } from "react";
-import { TransactionDetailsFields } from "../TransactionDetailsFields";
+
 import { NotesField } from "../NotesField";
 import { RecurrenceSettingsFields } from "../RecurrenceSettingsFields";
-import { RecurringPreviewCard } from "../RecurringPreviewCard";
 import { RecurringFormTipCard } from "../RecurringFormTipCard";
-import { RecurringTransactionFormFooter } from "../RecurringTransactionFormFooter";
+import { RecurringPreviewCard } from "../RecurringPreviewCard";
 import type { RecurringFormBodyProps } from "../RecurringTransactionForm.types";
+import { RecurringTransactionFormFooter } from "../RecurringTransactionFormFooter";
+import { TransactionDetailsFields } from "../TransactionDetailsFields";
 
 /**
  * Field components (title/amount/category/schedule/notes) must mount exactly

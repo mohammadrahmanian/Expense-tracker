@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import { OAuthConsentCard } from "@/components/oauth/OAuthConsentCard";
 import { OAuthConsentStatus } from "@/components/oauth/OAuthConsentStatus";
 

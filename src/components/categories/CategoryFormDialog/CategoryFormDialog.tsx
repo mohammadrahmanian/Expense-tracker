@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import {
   ResponsiveDialog as Dialog,
   ResponsiveDialogContent as DialogContent,
@@ -6,6 +7,7 @@ import {
 } from "@/components/ui/responsive-dialog";
 import { useMonthlyCategoryTotals } from "@/hooks/queries/useMonthlyCategoryTotals";
 import { Category } from "@/types";
+
 import { FormPanel } from "./FormPanel";
 import { LivePreviewPanel } from "./LivePreviewPanel";
 import { useCategoryForm } from "./useCategoryForm";

@@ -1,12 +1,14 @@
 import { type FC } from "react";
+
 import { currencySymbols, useCurrency } from "@/contexts/CurrencyContext";
-import { RecurringTransactionFormBody } from "./RecurringTransactionFormBody";
-import { FirstOccurrenceNote } from "./RecurringTransactionFormFooter/FirstOccurrenceNote";
-import { useRecurringTransactionForm } from "./useRecurringTransactionForm";
+
 import type {
   RecurringFormBodyProps,
   RecurringTransactionFormProps,
 } from "./RecurringTransactionForm.types";
+import { RecurringTransactionFormBody } from "./RecurringTransactionFormBody";
+import { FirstOccurrenceNote } from "./RecurringTransactionFormFooter/FirstOccurrenceNote";
+import { useRecurringTransactionForm } from "./useRecurringTransactionForm";
 
 type Props = RecurringTransactionFormProps & {
   formId?: string;

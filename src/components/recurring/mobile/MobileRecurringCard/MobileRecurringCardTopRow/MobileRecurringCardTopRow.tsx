@@ -1,3 +1,7 @@
+import { type FC } from "react";
+
+import { format } from "date-fns";
+
 import { getCategoryIcon } from "@/components/categories/CategoryFormDialog/CategoryFormDialog.constants";
 import {
   formatNextRunRelative,
@@ -5,8 +9,6 @@ import {
 } from "@/lib/recurring-transactions.utils";
 import { cn } from "@/lib/utils";
 import type { Category, RecurringStatus, RecurringTransaction } from "@/types";
-import { format } from "date-fns";
-import { type FC } from "react";
 
 type MobileRecurringCardTopRowProps = {
   transaction: RecurringTransaction;

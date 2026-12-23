@@ -1,8 +1,10 @@
 import { type FC } from "react";
-import { Link } from "react-router-dom";
-import { TableCell } from "@/components/ui/table";
-import { CategoryIconWrap } from "@/components/categories/CategoryCard/CategoryIconWrap";
+
 import type { LucideIcon } from "lucide-react";
+import { Link } from "react-router-dom";
+
+import { CategoryIconWrap } from "@/components/categories/CategoryCard/CategoryIconWrap";
+import { TableCell } from "@/components/ui/table";
 
 type RecurringTableNameCellProps = {
   title: string;

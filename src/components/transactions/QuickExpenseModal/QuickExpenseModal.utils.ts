@@ -1,9 +1,11 @@
+import { toast } from "sonner";
+
 import { normalizeAmount } from "@/lib/amount-utils";
 import { Category, Transaction } from "@/types";
-import { toast } from "sonner";
+
 import {
-  QuickExpenseFormData,
   incomeCategories,
+  QuickExpenseFormData,
 } from "./QuickExpenseModal.types";
 
 type CreateCategoryInput = Omit<

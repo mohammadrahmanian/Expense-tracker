@@ -1,7 +1,9 @@
-import { Category } from "@/types";
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+
+import { Category } from "@/types";
+
 import { QuickCategorySelect } from "./QuickCategorySelect";
 
 function makeCategory(id: string, name: string): Category {

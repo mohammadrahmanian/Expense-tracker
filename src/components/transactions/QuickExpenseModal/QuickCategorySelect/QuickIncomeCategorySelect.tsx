@@ -1,8 +1,10 @@
-import { useState, type FC } from "react";
+import { type FC, useState } from "react";
+
 import { Category } from "@/types";
-import { QuickCategoryEmptyState } from "./QuickCategoryEmptyState";
+
 import { incomeCategories } from "../QuickExpenseModal.types";
 import { QuickCategoryCard } from "./QuickCategoryCard";
+import { QuickCategoryEmptyState } from "./QuickCategoryEmptyState";
 import { QuickCategoryOtherSelect } from "./QuickCategoryOtherSelect";
 
 const QUICK_INCOME_NAMES = new Set(

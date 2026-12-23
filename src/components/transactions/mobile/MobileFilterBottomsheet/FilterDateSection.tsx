@@ -1,12 +1,15 @@
 import { type FC } from "react";
+
 import type { DateRange } from "react-day-picker";
-import type { DatePreset } from "@/lib/transactions.utils";
+
 import { DateRangeCalendarPanel } from "@/components/transactions/DateRangeCalendarPanel";
-import { FilterChipGroup } from "./FilterChipGroup";
+import type { DatePreset } from "@/lib/transactions.utils";
+
 import {
   DATE_OPTIONS,
   type DraftFilterState,
 } from "./FilterBottomsheetContent.utils";
+import { FilterChipGroup } from "./FilterChipGroup";
 
 type FilterDateSectionProps = {
   draft: DraftFilterState;

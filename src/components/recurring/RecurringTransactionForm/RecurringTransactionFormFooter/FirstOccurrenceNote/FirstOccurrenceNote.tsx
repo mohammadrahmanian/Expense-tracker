@@ -1,12 +1,15 @@
+import { type FC } from "react";
+
+import { format } from "date-fns";
+import { CircleCheck } from "lucide-react";
+import { type Control, useWatch } from "react-hook-form";
+
 import {
   formatNextRunRelative,
   getFirstOccurrence,
   parseRecurringDate,
 } from "@/lib/recurring-transactions.utils";
-import { format } from "date-fns";
-import { CircleCheck } from "lucide-react";
-import { type FC } from "react";
-import { useWatch, type Control } from "react-hook-form";
+
 import type { RecurringTransactionFormValues } from "../../RecurringTransactionForm.types";
 
 type FirstOccurrenceNoteProps = {

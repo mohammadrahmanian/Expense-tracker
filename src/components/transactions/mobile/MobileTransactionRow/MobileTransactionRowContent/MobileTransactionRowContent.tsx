@@ -1,6 +1,8 @@
 import { type FC } from "react";
+
 import { cn } from "@/lib/utils";
 import { Category, Transaction } from "@/types";
+
 import { getCategoryIcon } from "../MobileTransactionRow.utils";
 
 type MobileTransactionRowContentProps = {

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { recurringTransactionsService } from "@/services/api";
+
 import { queryKeys } from "@/lib/query-keys";
+import { recurringTransactionsService } from "@/services/api";
 
 /**
  * Hook for fetching all recurring transactions

@@ -1,7 +1,9 @@
 import { type FC } from "react";
+
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import type { Category } from "@/types";
+
 import { budgetProgressPercent } from "../CategoryCard.utils";
 
 type CategoryTotalsProps = {

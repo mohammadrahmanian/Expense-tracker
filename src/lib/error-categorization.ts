@@ -6,6 +6,7 @@
  */
 
 import { AxiosError } from "axios";
+
 import { ErrorType } from "@/types/errors";
 
 /**

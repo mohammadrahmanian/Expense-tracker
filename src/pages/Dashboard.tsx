@@ -1,15 +1,16 @@
-import { DashboardLayout } from "@/components/layouts/DashboardLayout";
+import { useMemo } from "react";
+
 import { DashboardErrorAlert } from "@/components/dashboard/DashboardErrorAlert";
-import { StatsCards } from "@/components/dashboard/StatsCards";
-import { SavingsProgress } from "@/components/dashboard/SavingsProgress";
 import { ExpenseByCategory } from "@/components/dashboard/ExpenseByCategory";
 import { RecentTransactions } from "@/components/dashboard/RecentTransactions";
+import { SavingsProgress } from "@/components/dashboard/SavingsProgress";
+import { StatsCards } from "@/components/dashboard/StatsCards";
+import { DashboardLayout } from "@/components/layouts/DashboardLayout";
 import { useCurrency } from "@/contexts/CurrencyContext";
-import { useMemo } from "react";
-import { useDashboardStats } from "@/hooks/queries/useDashboardStats";
-import { useTransactions } from "@/hooks/queries/useTransactions";
 import { useCategories } from "@/hooks/queries/useCategories";
 import { useCategoryExpenses } from "@/hooks/queries/useCategoryExpenses";
+import { useDashboardStats } from "@/hooks/queries/useDashboardStats";
+import { useTransactions } from "@/hooks/queries/useTransactions";
 
 const Dashboard = () => {
   const { formatAmount } = useCurrency();

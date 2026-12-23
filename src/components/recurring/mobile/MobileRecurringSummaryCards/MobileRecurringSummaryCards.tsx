@@ -1,5 +1,6 @@
-import { Card } from "@/components/ui/card";
 import { type FC } from "react";
+
+import { Card } from "@/components/ui/card";
 
 export const MobileRecurringSummaryCards: FC = () => (
   <Card className="p-3.5 flex flex-col gap-1">

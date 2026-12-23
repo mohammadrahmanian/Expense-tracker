@@ -1,12 +1,15 @@
 import { type FC, type ReactNode, useState } from "react";
+
 import { max, startOfDay } from "date-fns";
+
 import { Card } from "@/components/ui/card";
 import {
   getNextOccurrences,
   parseRecurringDate,
 } from "@/lib/recurring-transactions.utils";
-import { UpcomingOccurrenceRow } from "./UpcomingOccurrenceRow";
 import type { RecurringStatus, RecurringTransaction } from "@/types";
+
+import { UpcomingOccurrenceRow } from "./UpcomingOccurrenceRow";
 
 type UpcomingOccurrencesCardProps = {
   transaction: RecurringTransaction;

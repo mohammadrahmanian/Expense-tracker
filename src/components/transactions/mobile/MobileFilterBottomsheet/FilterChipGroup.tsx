@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import { Chip } from "@/components/ui/chip";
 
 type ChipOption = {

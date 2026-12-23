@@ -1,6 +1,5 @@
 import { type FC } from "react";
-import { cn } from "@/lib/utils";
-import { RecurringTabFilterControls } from "./RecurringTabFilterControls";
+
 import type {
   CategoryFilterProps,
   RecurringStatusFilter,
@@ -8,7 +7,10 @@ import type {
   StatusFilterProps,
   TypeFilterProps,
 } from "@/lib/recurring-transactions.utils";
+import { cn } from "@/lib/utils";
 import type { Category } from "@/types";
+
+import { RecurringTabFilterControls } from "./RecurringTabFilterControls";
 
 const TABS: { value: RecurringStatusFilter; label: string }[] = [
   { value: "all", label: "All" },

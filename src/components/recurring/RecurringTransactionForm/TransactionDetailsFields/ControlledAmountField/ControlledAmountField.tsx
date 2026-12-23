@@ -1,7 +1,10 @@
 import { type FC } from "react";
+
 import { Control, Controller } from "react-hook-form";
+
 import { AmountField } from "@/components/shared/AmountField";
 import { createAmountChangeHandler } from "@/lib/amount-utils";
+
 import { RecurringTransactionFormValues } from "../../RecurringTransactionForm.types";
 
 type ControlledAmountFieldProps = {

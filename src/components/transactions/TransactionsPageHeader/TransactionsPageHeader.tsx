@@ -1,7 +1,9 @@
 import { type FC } from "react";
-import { Button } from "@/components/ui/button";
+
 import { Download } from "lucide-react";
 import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
 
 export const TransactionsPageHeader: FC = () => (
   <div className="flex items-center justify-between">

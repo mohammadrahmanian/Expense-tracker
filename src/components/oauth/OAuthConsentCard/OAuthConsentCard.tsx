@@ -1,5 +1,7 @@
 import { type FC } from "react";
+
 import { Check, Loader2, ShieldCheck, X } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 
 const DEFAULT_ACCESS_SUMMARY =

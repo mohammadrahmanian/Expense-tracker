@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
-import { animate, useMotionValue, type PanInfo } from "framer-motion";
+
+import { animate, type PanInfo, useMotionValue } from "framer-motion";
+
 import { SWIPE_ACTIONS_WIDTH } from "./MobileTransactionRow.utils";
 
 /** Horizontal release velocity (px/s) that snaps the row regardless of position. */

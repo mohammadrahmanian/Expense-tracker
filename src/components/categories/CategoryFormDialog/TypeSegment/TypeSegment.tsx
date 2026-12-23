@@ -1,7 +1,9 @@
+import { type FC } from "react";
+
+import { ArrowDown, ArrowUp } from "lucide-react";
+
 import { Label } from "@/components/ui/label";
 import { Segment, SegmentItem, SegmentList } from "@/components/ui/segment";
-import { ArrowDown, ArrowUp } from "lucide-react";
-import { type FC } from "react";
 
 type TypeSegmentProps = {
   value: "INCOME" | "EXPENSE";

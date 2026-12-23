@@ -1,9 +1,11 @@
 import { type FC } from "react";
+
 import {
   ResponsiveDialogDescription as DialogDescription,
   ResponsiveDialogTitle as DialogTitle,
 } from "@/components/ui/responsive-dialog";
 import { Segment, SegmentItem, SegmentList } from "@/components/ui/segment";
+
 import type { TransactionKind } from "./useQuickExpenseModal";
 
 type QuickExpenseModalHeaderProps = {

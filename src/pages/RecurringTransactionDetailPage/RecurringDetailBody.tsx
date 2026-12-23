@@ -1,9 +1,11 @@
 import { type FC } from "react";
-import { RecurringDetailHero } from "./RecurringDetailHero";
-import { UpcomingOccurrencesCard } from "@/components/recurring/detail/UpcomingOccurrencesCard";
+
 import { QuickActionsCard } from "@/components/recurring/detail/QuickActionsCard";
 import { ScheduleDetailsCard } from "@/components/recurring/detail/ScheduleDetailsCard";
+import { UpcomingOccurrencesCard } from "@/components/recurring/detail/UpcomingOccurrencesCard";
 import type { Category, RecurringStatus, RecurringTransaction } from "@/types";
+
+import { RecurringDetailHero } from "./RecurringDetailHero";
 
 const OCCURRENCES_TITLE = (
   <>

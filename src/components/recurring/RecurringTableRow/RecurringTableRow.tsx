@@ -1,8 +1,10 @@
 import { type FC } from "react";
+
 import { getCategoryIcon } from "@/components/categories/CategoryFormDialog/CategoryFormDialog.constants";
-import { RecurringTableRowUI } from "./RecurringTableRowUI";
 import { formatRowSubtitle } from "@/lib/recurring-transactions.utils";
 import type { Category, RecurringStatus, RecurringTransaction } from "@/types";
+
+import { RecurringTableRowUI } from "./RecurringTableRowUI";
 
 type RecurringTableRowProps = {
   transaction: RecurringTransaction;

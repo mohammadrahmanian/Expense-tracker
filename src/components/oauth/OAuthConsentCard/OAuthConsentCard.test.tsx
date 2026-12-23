@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
+
 import { fireEvent, render, screen } from "@/test/test-utils";
+
 import { OAuthConsentCard } from "./OAuthConsentCard";
 
 const baseProps = {

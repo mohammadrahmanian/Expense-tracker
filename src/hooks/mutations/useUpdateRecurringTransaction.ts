@@ -1,9 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { recurringTransactionsService } from "@/services/api";
-import { queryKeys } from "@/lib/query-keys";
 import { toast } from "sonner";
-import type { RecurringTransaction } from "@/types";
+
 import { createMutationErrorHandler } from "@/lib/mutation-error-handler";
+import { queryKeys } from "@/lib/query-keys";
+import { recurringTransactionsService } from "@/services/api";
+import type { RecurringTransaction } from "@/types";
 
 /**
  * Hook for updating an existing recurring transaction

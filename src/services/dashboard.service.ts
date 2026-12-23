@@ -1,6 +1,7 @@
-import { DashboardStats, ReportsResponse } from "@/types";
-import { apiClient } from "./api-client";
 import { handleApiError } from "@/lib/error-handling";
+import { DashboardStats, ReportsResponse } from "@/types";
+
+import { apiClient } from "./api-client";
 
 export const dashboardService = {
   getStats: async (): Promise<DashboardStats> => {

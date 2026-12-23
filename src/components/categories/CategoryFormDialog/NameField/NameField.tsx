@@ -1,9 +1,11 @@
 import { type FC } from "react";
+
+import { Tag } from "lucide-react";
+import type { UseFormRegisterReturn } from "react-hook-form";
+
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { Tag } from "lucide-react";
-import type { UseFormRegisterReturn } from "react-hook-form";
 
 type NameFieldProps = {
   register: UseFormRegisterReturn;

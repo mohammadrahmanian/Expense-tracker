@@ -1,12 +1,15 @@
-import { useState, type FC } from "react";
-import { Category } from "@/types";
+import { type FC, useState } from "react";
+
 import { UseFormReturn } from "react-hook-form";
+
+import { Category } from "@/types";
+
 import { type QuickExpenseFormData } from "../QuickExpenseModal.types";
-import { QuickExpenseCategorySection } from "./QuickExpenseCategorySection";
 import { QuickExpenseAmountField } from "./QuickExpenseAmountField";
+import { QuickExpenseCategorySection } from "./QuickExpenseCategorySection";
 import { QuickExpenseDescriptionField } from "./QuickExpenseDescriptionField";
-import { QuickExpenseRecurrenceControls } from "./QuickExpenseRecurrenceControls";
 import { QuickExpenseMoreOptions } from "./QuickExpenseMoreOptions";
+import { QuickExpenseRecurrenceControls } from "./QuickExpenseRecurrenceControls";
 
 type TransactionKind = "expense" | "income";
 

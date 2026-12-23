@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import { CategoryPieChart } from "@/components/charts/CategoryPieChart";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";

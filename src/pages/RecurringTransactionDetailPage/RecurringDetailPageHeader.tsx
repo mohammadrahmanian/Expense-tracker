@@ -1,11 +1,14 @@
 import { type FC } from "react";
+
 import { Pencil } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getRecurringStatus } from "@/lib/recurring-transactions.utils";
-import { RecurringDetailDesktopHeader } from "./RecurringDetailDesktopHeader";
 import type { RecurringTransaction } from "@/types";
+
+import { RecurringDetailDesktopHeader } from "./RecurringDetailDesktopHeader";
 
 type RecurringDetailPageHeaderProps = {
   transaction: RecurringTransaction | undefined;

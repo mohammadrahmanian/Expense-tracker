@@ -1,6 +1,7 @@
 import { type FC, useState } from "react";
-import { type UseFormRegister, type FieldErrors } from "react-hook-form";
-import { Mail, Lock, EyeOff, Eye, LogIn } from "lucide-react";
+
+import { Eye, EyeOff, Lock, LogIn, Mail } from "lucide-react";
+import { type FieldErrors, type UseFormRegister } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

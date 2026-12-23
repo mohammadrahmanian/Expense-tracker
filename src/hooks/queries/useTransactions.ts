@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { transactionsService } from "@/services/api";
+
 import { queryKeys } from "@/lib/query-keys";
+import { transactionsService } from "@/services/api";
 
 type TransactionParams = {
   limit?: number;

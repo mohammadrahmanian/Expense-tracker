@@ -1,10 +1,13 @@
 import { type FC } from "react";
+
+import { Check, ChevronRight } from "lucide-react";
+
 import { DatePreset } from "@/lib/transactions.utils";
 import { cn } from "@/lib/utils";
-import { Check, ChevronRight } from "lucide-react";
+
 import {
-  GROUPED_PRESET_OPTIONS,
   type CalendarMode,
+  GROUPED_PRESET_OPTIONS,
 } from "./DateRangeDropdown.utils";
 
 type DateRangePresetListProps = {

@@ -1,3 +1,5 @@
+import { type FC } from "react";
+
 import { Button } from "@/components/ui/button";
 import {
   ResponsiveDialog as Dialog,
@@ -7,7 +9,6 @@ import {
   ResponsiveDialogHeader as DialogHeader,
   ResponsiveDialogTitle as DialogTitle,
 } from "@/components/ui/responsive-dialog";
-import { type FC } from "react";
 
 type DeleteTransactionDialogProps = {
   open: boolean;

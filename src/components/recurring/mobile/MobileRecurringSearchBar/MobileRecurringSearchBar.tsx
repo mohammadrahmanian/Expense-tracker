@@ -1,5 +1,6 @@
-import { SearchBar } from "@/components/ui/search-bar";
 import { type FC } from "react";
+
+import { SearchBar } from "@/components/ui/search-bar";
 
 type MobileRecurringSearchBarProps = {
   value: string;

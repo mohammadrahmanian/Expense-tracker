@@ -1,17 +1,19 @@
 import { type FC, useMemo, useState } from "react";
+
 import { useNavigate } from "react-router-dom";
+
 import { DashboardLayout } from "@/components/layouts/DashboardLayout";
+import { DeleteRecurringDialog } from "@/components/recurring/DeleteRecurringDialog";
+import { MobileRecurringTransactionsView } from "@/components/recurring/mobile/MobileRecurringTransactionsView";
+import { RecurringList } from "@/components/recurring/RecurringList";
 import { RecurringPageHeader } from "@/components/recurring/RecurringPageHeader";
 import { RecurringSummaryCards } from "@/components/recurring/RecurringSummaryCards";
-import { RecurringList } from "@/components/recurring/RecurringList";
-import { MobileRecurringTransactionsView } from "@/components/recurring/mobile/MobileRecurringTransactionsView";
-import { DeleteRecurringDialog } from "@/components/recurring/DeleteRecurringDialog";
 import { ToggleRecurringDialog } from "@/components/recurring/ToggleRecurringDialog";
-import { useRecurringTransactions } from "@/hooks/queries/useRecurringTransactions";
-import { useCategories } from "@/hooks/queries/useCategories";
+import { useCurrency } from "@/contexts/CurrencyContext";
 import { useDeleteRecurringTransaction } from "@/hooks/mutations/useDeleteRecurringTransaction";
 import { useToggleRecurringTransaction } from "@/hooks/mutations/useToggleRecurringTransaction";
-import { useCurrency } from "@/contexts/CurrencyContext";
+import { useCategories } from "@/hooks/queries/useCategories";
+import { useRecurringTransactions } from "@/hooks/queries/useRecurringTransactions";
 import { useRecurringTransactionsFilters } from "@/hooks/useRecurringTransactionsFilters";
 import {
   applyFilters,

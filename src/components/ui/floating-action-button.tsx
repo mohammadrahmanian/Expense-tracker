@@ -1,8 +1,10 @@
 import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
+
 import { Plus } from "lucide-react";
-import { cn } from "@/lib/utils";
+
 import { QuickExpenseModal } from "@/components/transactions/QuickExpenseModal";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export const FloatingActionButton: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);

@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import { CalendarX } from "lucide-react";
 
 type EmptyStateProps = {

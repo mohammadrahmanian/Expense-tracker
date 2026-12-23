@@ -1,3 +1,7 @@
+import { type FC } from "react";
+
+import { Search, X } from "lucide-react";
+
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -12,8 +16,6 @@ import type {
   TypeFilterProps,
 } from "@/lib/recurring-transactions.utils";
 import type { Category } from "@/types";
-import { Search, X } from "lucide-react";
-import { type FC } from "react";
 
 type RecurringTabFilterControlsProps = {
   search: SearchProps;

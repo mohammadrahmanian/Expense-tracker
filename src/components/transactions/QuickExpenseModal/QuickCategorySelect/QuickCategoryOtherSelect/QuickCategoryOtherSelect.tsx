@@ -1,5 +1,6 @@
 import { type FC } from "react";
-import { Category } from "@/types";
+
+import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
 import {
   Select,
   SelectContent,
@@ -7,7 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
+import { Category } from "@/types";
 
 type QuickCategoryOtherSelectProps = {
   open: boolean;

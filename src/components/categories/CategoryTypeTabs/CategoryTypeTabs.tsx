@@ -1,6 +1,8 @@
-import { cn } from "@/lib/utils";
-import { TrendingDown, TrendingUp } from "lucide-react";
 import { type FC, useRef } from "react";
+
+import { TrendingDown, TrendingUp } from "lucide-react";
+
+import { cn } from "@/lib/utils";
 
 type CategoryType = "EXPENSE" | "INCOME";
 

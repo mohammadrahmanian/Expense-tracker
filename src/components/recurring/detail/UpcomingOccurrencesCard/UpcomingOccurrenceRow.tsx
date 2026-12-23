@@ -1,7 +1,9 @@
 import { type FC } from "react";
+
 import { format } from "date-fns";
-import { cn } from "@/lib/utils";
+
 import type { OccurrencePreview } from "@/lib/recurring-transactions.utils";
+import { cn } from "@/lib/utils";
 
 type UpcomingOccurrenceRowProps = {
   occurrence: OccurrencePreview;

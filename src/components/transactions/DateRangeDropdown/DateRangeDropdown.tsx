@@ -1,12 +1,14 @@
 import { type FC } from "react";
-import { DatePreset } from "@/lib/transactions.utils";
+
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { DateRangeDropdownView } from "./DateRangeDropdownView";
+import { DatePreset } from "@/lib/transactions.utils";
+
 import {
-  getPresetLabel,
   getPillLabel,
+  getPresetLabel,
   LARGE_SCREEN_QUERY,
 } from "./DateRangeDropdown.utils";
+import { DateRangeDropdownView } from "./DateRangeDropdownView";
 import { useDateRangeDropdown } from "./useDateRangeDropdown";
 
 type DateRangeDropdownProps = {
