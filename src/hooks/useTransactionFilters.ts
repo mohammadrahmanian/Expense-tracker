@@ -9,6 +9,7 @@ import {
 
 import { endOfDay, startOfDay } from "date-fns";
 
+import { useCurrentDay } from "@/hooks/useCurrentDay";
 import { useScrollToTopOnChange } from "@/hooks/useScrollToTopOnChange";
 import {
   type AmountRangeProps,
@@ -165,20 +166,9 @@ export const useTransactionFilters = () => {
   const [searchInput, setSearchInput] = useState("");
   const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Tick that updates at midnight so relative date presets (today/this_month/etc.)
-  // roll forward automatically without requiring a page reload.
-  const [dateTick, setDateTick] = useState(() =>
-    startOfDay(new Date()).getTime(),
-  );
-  useEffect(() => {
-    const msUntilMidnight =
-      startOfDay(new Date(Date.now() + 86_400_000)).getTime() - Date.now();
-    const timer = setTimeout(
-      () => setDateTick(startOfDay(new Date()).getTime()),
-      msUntilMidnight,
-    );
-    return () => clearTimeout(timer);
-  }, [dateTick]);
+  // Changes at midnight, so relative date presets (today/this_month/etc.)
+  // roll forward without a page reload.
+  const currentDay = useCurrentDay();
 
   useScrollToTopOnChange(state.currentPage, state.sortField, state.sortOrder);
 
@@ -198,13 +188,23 @@ export const useTransactionFilters = () => {
   };
 
   const queryParams = useMemo(
-    () => buildQueryParams(state, new Date(dateTick)),
-    [state, dateTick],
+    () => buildQueryParams(state, new Date(currentDay)),
+    [state, currentDay],
   );
   const infiniteQueryParams = useMemo(
-    () => buildInfiniteQueryParams(state, new Date(dateTick)),
-    [state, dateTick],
+    () => buildInfiniteQueryParams(state, new Date(currentDay)),
+    [state, currentDay],
   );
+
+  // A new day can change the date range of a preset. Go back to page 1 during
+  // render, so no request uses the old page with the new range.
+  const dateRange = `${queryParams.fromDate}/${queryParams.toDate}`;
+  const [prevDateRange, setPrevDateRange] = useState(dateRange);
+  if (dateRange !== prevDateRange) {
+    setPrevDateRange(dateRange);
+    dispatch({ type: "SET_CURRENT_PAGE", payload: 1 });
+  }
+
   const activeFilters = hasActiveFilters(state);
 
   const dateFilterProps: DateFilterProps = useMemo(
