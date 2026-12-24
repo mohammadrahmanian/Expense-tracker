@@ -88,7 +88,24 @@ npm run format.fix
 3. If the Sentry variables are set, the build uploads the source maps.
 4. Vercel deploys the `dist` folder. `main` goes to production. Other branches get a preview URL.
 
-`vercel.json` sends all paths to `index.html`, so that a reload of a client-side route works.
+`vercel.json` sends all other paths to `index.html`, so that a reload of a client-side route works.
+
+### API Access From Previews
+
+A preview uses the staging backend through a rewrite:
+
+1. In Vercel, `VITE_API_BASE_URL` is `/api` for the Preview environment.
+2. The browser sends API requests to the address of the preview.
+3. `vercel.json` sends `/api/*` to `https://api-staging.expensio.me/api/*`. This rule applies only to `*.vercel.app` hosts.
+
+Thus, the login cookie belongs to the preview address. The browser needs no CORS, and the cookie stays `SameSite=Lax`.
+
+Rules:
+
+- Keep the `/api` rewrite before the rule for `index.html`. Vercel uses the first rule that matches.
+- The `staging` branch has its own `VITE_API_BASE_URL` in Vercel, with the full address of the staging backend. Do not remove it. The rewrite does not apply to `staging.expensio.me`.
+- A preview changes data in the staging backend. Use test accounts only.
+- The MCP consent page (`/oauth/consent`) does not work on a preview. The backend accepts a decision only from its configured frontend address.
 
 ### Pipeline Improvements (Planned)
 
