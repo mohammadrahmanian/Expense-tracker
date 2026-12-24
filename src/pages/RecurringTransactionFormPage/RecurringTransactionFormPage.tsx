@@ -2,8 +2,8 @@ import { useEffect } from "react";
 
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 
+import { RecurringTransactionForm } from "@/components/features/recurring/RecurringTransactionForm";
 import { DashboardLayout } from "@/components/layouts/DashboardLayout";
-import { RecurringTransactionForm } from "@/components/recurring/RecurringTransactionForm";
 import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { Skeleton } from "@/components/ui/skeleton";

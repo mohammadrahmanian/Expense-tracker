@@ -2,13 +2,13 @@ import { type FC, useMemo, useState } from "react";
 
 import { useNavigate } from "react-router-dom";
 
+import { DeleteRecurringDialog } from "@/components/features/recurring/DeleteRecurringDialog";
+import { MobileRecurringTransactionsView } from "@/components/features/recurring/mobile/MobileRecurringTransactionsView";
+import { RecurringList } from "@/components/features/recurring/RecurringList";
+import { RecurringPageHeader } from "@/components/features/recurring/RecurringPageHeader";
+import { RecurringSummaryCards } from "@/components/features/recurring/RecurringSummaryCards";
+import { ToggleRecurringDialog } from "@/components/features/recurring/ToggleRecurringDialog";
 import { DashboardLayout } from "@/components/layouts/DashboardLayout";
-import { DeleteRecurringDialog } from "@/components/recurring/DeleteRecurringDialog";
-import { MobileRecurringTransactionsView } from "@/components/recurring/mobile/MobileRecurringTransactionsView";
-import { RecurringList } from "@/components/recurring/RecurringList";
-import { RecurringPageHeader } from "@/components/recurring/RecurringPageHeader";
-import { RecurringSummaryCards } from "@/components/recurring/RecurringSummaryCards";
-import { ToggleRecurringDialog } from "@/components/recurring/ToggleRecurringDialog";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import { useDeleteRecurringTransaction } from "@/hooks/mutations/useDeleteRecurringTransaction";
 import { useToggleRecurringTransaction } from "@/hooks/mutations/useToggleRecurringTransaction";

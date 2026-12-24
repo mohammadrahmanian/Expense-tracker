@@ -1,6 +1,6 @@
 # QuickExpenseModal — Agent Context
 
-Token-efficient summary. Read this before editing anything in `src/components/transactions/QuickExpenseModal/`. Only open source files when you need details beyond what's here.
+Token-efficient summary. Read this before editing anything in `src/components/features/transactions/QuickExpenseModal/`. Only open source files when you need details beyond what's here.
 
 ## Purpose
 
@@ -9,7 +9,7 @@ Modal dialog that lets the user create **one** transaction (Expense **or** Incom
 ## Entry point
 
 - `QuickExpenseModal.tsx` — smart component. Props: `{ isOpen: boolean; onClose: () => void }`.
-- Exported via `src/components/transactions/QuickExpenseModal/index.ts`.
+- Exported via `src/components/features/transactions/QuickExpenseModal/index.ts`.
 
 ## Folder layout
 

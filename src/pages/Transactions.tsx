@@ -1,12 +1,12 @@
 import { type FC, useMemo, useState } from "react";
 
+import { DeleteTransactionDialog } from "@/components/features/transactions/DeleteTransactionDialog";
+import { MobileTransactionsView } from "@/components/features/transactions/mobile/MobileTransactionsView";
+import { TransactionForm } from "@/components/features/transactions/TransactionForm";
+import { TransactionsList } from "@/components/features/transactions/TransactionsList";
+import { TransactionsPageHeader } from "@/components/features/transactions/TransactionsPageHeader";
+import { TransactionsSummaryCards } from "@/components/features/transactions/TransactionsSummaryCards";
 import { DashboardLayout } from "@/components/layouts/DashboardLayout";
-import { DeleteTransactionDialog } from "@/components/transactions/DeleteTransactionDialog";
-import { MobileTransactionsView } from "@/components/transactions/mobile/MobileTransactionsView";
-import { TransactionForm } from "@/components/transactions/TransactionForm";
-import { TransactionsList } from "@/components/transactions/TransactionsList";
-import { TransactionsPageHeader } from "@/components/transactions/TransactionsPageHeader";
-import { TransactionsSummaryCards } from "@/components/transactions/TransactionsSummaryCards";
 import {
   ResponsiveDialog as Dialog,
   ResponsiveDialogContent as DialogContent,

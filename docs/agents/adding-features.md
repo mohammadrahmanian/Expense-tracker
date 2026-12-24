@@ -140,8 +140,9 @@ export function useCreateNewFeature() {
 
 ### Step 6: Create Components
 
-**Shared UI components** → `src/components/ui/`
-**Feature-specific components** → `src/components/{feature}/`
+**UI building blocks** → `src/components/ui/`
+**Components for 2+ features** → `src/components/shared/`
+**Feature-specific components** → `src/components/features/{feature}/`
 **Page components** → `src/pages/`
 
 ```typescript
@@ -185,7 +186,7 @@ import NewFeaturePage from './pages/NewFeature';
 
 ### Step 8: Update Navigation (if needed)
 
-- Mobile: Update `src/components/layouts/DashboardLayout.tsx` (bottom tab bar)
+- Mobile: Update `src/components/layouts/DashboardLayout/BottomTabBar/`
 - Desktop: Update sidebar in `DashboardLayout.tsx`
 
 ---

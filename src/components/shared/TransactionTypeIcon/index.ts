@@ -1,0 +1,1 @@
+export { TransactionTypeIcon } from "./TransactionTypeIcon";

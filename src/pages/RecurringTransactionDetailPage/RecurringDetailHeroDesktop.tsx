@@ -3,10 +3,10 @@ import { type FC } from "react";
 import { format } from "date-fns";
 import { CalendarClock, Tag } from "lucide-react";
 
-import { getCategoryIcon } from "@/components/categories/CategoryFormDialog/CategoryFormDialog.constants";
-import { RecurringFrequencyPill } from "@/components/recurring/RecurringFrequencyPill";
+import { RecurringFrequencyPill } from "@/components/features/recurring/RecurringFrequencyPill";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { getCategoryIcon } from "@/lib/category-icons";
 import {
   formatPerOccurrenceSubline,
   parseRecurringDate,

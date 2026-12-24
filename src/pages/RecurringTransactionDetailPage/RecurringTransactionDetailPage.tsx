@@ -2,9 +2,9 @@ import { useEffect } from "react";
 
 import { useNavigate, useParams } from "react-router-dom";
 
+import { DeleteRecurringDialog } from "@/components/features/recurring/DeleteRecurringDialog";
+import { ToggleRecurringDialog } from "@/components/features/recurring/ToggleRecurringDialog";
 import { DashboardLayout } from "@/components/layouts/DashboardLayout";
-import { DeleteRecurringDialog } from "@/components/recurring/DeleteRecurringDialog";
-import { ToggleRecurringDialog } from "@/components/recurring/ToggleRecurringDialog";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import { useCategories } from "@/hooks/queries/useCategories";
 import { useRecurringTransactions } from "@/hooks/queries/useRecurringTransactions";

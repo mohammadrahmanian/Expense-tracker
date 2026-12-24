@@ -1,9 +1,9 @@
-import { CategoriesPageHeader } from "@/components/categories/CategoriesPageHeader";
-import { CategoryCardGrid } from "@/components/categories/CategoryCardGrid";
-import { CategoryFormDialog } from "@/components/categories/CategoryFormDialog";
-import { CategorySearchField } from "@/components/categories/CategorySearchField";
-import { CategoryStatsRow } from "@/components/categories/CategoryStatsRow";
-import { CategoryTypeTabs } from "@/components/categories/CategoryTypeTabs";
+import { CategoriesPageHeader } from "@/components/features/categories/CategoriesPageHeader";
+import { CategoryCardGrid } from "@/components/features/categories/CategoryCardGrid";
+import { CategoryFormDialog } from "@/components/features/categories/CategoryFormDialog";
+import { CategorySearchField } from "@/components/features/categories/CategorySearchField";
+import { CategoryStatsRow } from "@/components/features/categories/CategoryStatsRow";
+import { CategoryTypeTabs } from "@/components/features/categories/CategoryTypeTabs";
 import { DashboardLayout } from "@/components/layouts/DashboardLayout";
 import { useCategoriesPage } from "@/hooks/useCategoriesPage";
 
