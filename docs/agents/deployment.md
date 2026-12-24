@@ -59,7 +59,7 @@ npm run dev
 npm run build
 
 # Preview production build locally
-npm run preview
+npx vite preview
 
 # Type check
 npm run typecheck
