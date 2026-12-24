@@ -139,40 +139,14 @@ src/
 
 ## Deployment
 
-The application is configured for deployment on Fly.io using Docker and Nginx.
+Vercel builds and deploys the app:
 
-### Fly.io Deployment
+- A push to `main` deploys to production.
+- A push to a different branch makes a preview deployment.
 
-1. Install Fly CLI:
+Set the environment variables in the Vercel project settings. `VITE_API_BASE_URL` and `VITE_API_PROXY_TARGET` are mandatory. Deploy again after you change a variable, because the build puts the `VITE_` values into the app.
 
-```bash
-curl -L https://fly.io/install.sh | sh
-```
-
-2. Login to Fly.io:
-
-```bash
-fly auth login
-```
-
-3. Deploy the application:
-
-```bash
-fly deploy --build-arg VITE_API_BASE_URL=https://your-api-domain.com/api
-```
-
-The Dockerfile uses a multi-stage build:
-
-- **Build stage**: Installs dependencies and builds the Vite application
-- **Production stage**: Serves the built files with Nginx
-
-### Environment Variables for Production
-
-Set build-time environment variables:
-
-```bash
-fly secrets set VITE_API_BASE_URL=https://your-api-domain.com/api
-```
+See [deployment.md](docs/agents/deployment.md) for more information.
 
 ## Backend Integration
 
