@@ -24,6 +24,10 @@ const apiClient: AxiosInstance = axios.create({
   },
   timeout: 10000, // 10 seconds timeout
   withCredentials: true, // Enable sending/receiving cookies in cross-origin requests
+  // Hide the request body when an error is serialized for logs, because it can
+  // contain a password. Use "data": the body is a JSON string, so "password"
+  // has no effect here.
+  redact: ["data"],
 });
 
 // Response interceptor for error handling
