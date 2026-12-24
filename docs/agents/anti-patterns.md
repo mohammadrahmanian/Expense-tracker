@@ -192,7 +192,7 @@ setTimeout(refetch, REFETCH_INTERVAL_MS);
 - Don't add features beyond what was requested
 - Don't refactor unrelated code
 - Don't add "improvements" not asked for
-- Don't add comments to code you didn't change
+- Don't add comments to the code
 
 ---
 

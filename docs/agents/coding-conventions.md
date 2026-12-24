@@ -213,35 +213,15 @@ import { cn } from '@/lib/utils';
 
 ## Comments
 
-### When to Comment
-
-- Explain **why**, not **what**
-- Document non-obvious business logic
-- Add JSDoc for exported functions
-
-### Examples
+Never write comments in the code. This includes JSDoc and TODO comments. Use clear names instead.
 
 ```typescript
-// ❌ Bad - explains what (obvious from code)
-// Set loading to true
-setLoading(true);
-
-// ✅ Good - explains why
+// ❌ Wrong
 // Disable form during mutation to prevent double-submission
 setIsSubmitting(true);
 
-// ✅ Good - JSDoc for public API
-/**
- * Normalizes amount input by replacing comma with period.
- * Supports European (1.234,56) and US (1,234.56) formats.
- */
-export function normalizeAmount(value: string): string {
-  return value.replace(",", ".");
-}
+// ✅ Correct
+const preventDoubleSubmission = () => setIsSubmitting(true);
 ```
 
-### What NOT to Comment
-
-- Don't use TODO comments without issue numbers
-- Don't leave commented-out code (use git history)
-- Don't add obvious comments
+The labels in the examples of these documents are not a pattern for the code. See "Comments" in `AGENTS.md` for the full rule.

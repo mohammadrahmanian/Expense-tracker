@@ -37,7 +37,7 @@ A test must examine what the code does for its user. A test must not examine how
 
 `src/services/api-client.test.tsx` shows the local HTTP server and the Sentry transport. If a second test file needs the server, move the server to `src/test/` and use it in the two files.
 
-If you must mock our own code, write a comment in the test that gives the reason. "The mock is easier" is not a sufficient reason.
+If you must mock our own code, tell the user the reason in the final message. Do not write a comment in the test. "The mock is easier" is not a sufficient reason.
 
 ## What to examine
 

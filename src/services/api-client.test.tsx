@@ -19,8 +19,6 @@ import { authService } from "./auth.service";
 import { oauthService } from "./oauth.service";
 import { transactionsService } from "./transactions.service";
 
-// A real HTTP server on a different origin, as in production. The API clients
-// read the address on import, so the server must start before the imports.
 const backend = await vi.hoisted(async () => {
   const { createServer } = await import("node:http");
   const state = { status: 200, receivedBody: "" };

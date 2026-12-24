@@ -111,6 +111,16 @@ export const transactionsService = {
 axios.get("/api/transactions");
 ```
 
+### Comments
+
+**Never write comments in the code.** This includes inline comments, block comments, JSDoc and TODO comments, in source files and in tests.
+
+- Use clear names and small functions to explain the code.
+- Put the reason for a change in the commit message or the pull request.
+- Put knowledge that stays important in `docs/agents/`.
+- Tool directives are not comments. Use them only when they are necessary, for example `/// <reference types="node" />` or `// @ts-expect-error`.
+- Do not remove existing comments from code that you do not change.
+
 ### Tests
 
 **Always use the `behavior-tests` skill before you add, change or review a test.** If your tool cannot start skills, read `.claude/skills/behavior-tests/SKILL.md` and follow it.
@@ -300,4 +310,5 @@ npm run lint.fix   # Auto-fix lint and Prettier issues
 - [ ] `npm run typecheck` - no errors
 - [ ] `npm run lint` - no errors or warnings
 - [ ] `npm run test` - all pass
+- [ ] No new comments in the code
 - [ ] New tests examine behavior (`behavior-tests` skill)
