@@ -32,7 +32,7 @@ When a prompt asks to add a feature, fix a bug, or add tests:
 - **Add type**: `src/types/index.ts` ([coding-conventions](docs/agents/coding-conventions.md))
 - **Add page**: `src/pages/Xxx.tsx` + `src/App.tsx` ([adding-features](docs/agents/adding-features.md))
 - **Add form**: Use React Hook Form + Zod ([form-handling](docs/agents/form-handling.md))
-- **Write tests**: `{file}.test.ts(x)` ([testing](docs/agents/testing.md))
+- **Write tests**: `{file}.test.ts(x)`. Use the `behavior-tests` skill first ([testing](docs/agents/testing.md))
 
 ---
 
@@ -110,6 +110,23 @@ export const transactionsService = {
 // ❌ Wrong - in component
 axios.get("/api/transactions");
 ```
+
+### Tests
+
+**Always use the `behavior-tests` skill before you add, change or review a test.** If your tool cannot start skills, read `.claude/skills/behavior-tests/SKILL.md` and follow it.
+
+Test the behavior, not the implementation. If the internal code changes and the behavior stays the same, the test must still pass.
+
+```typescript
+// ✅ Correct: examines what the user sees
+expect(await screen.findByText("Login page")).toBeInTheDocument();
+
+// ❌ Wrong: examines an internal call
+expect(navigate).toHaveBeenCalledWith("/login");
+```
+
+- Use our real code and the real libraries. Replace only external boundaries, such as the backend and the time.
+- Break the behavior in the source code to prove that each new test can fail. Then restore the code.
 
 ### Component Folders
 
@@ -283,3 +300,4 @@ npm run lint.fix   # Auto-fix lint and Prettier issues
 - [ ] `npm run typecheck` - no errors
 - [ ] `npm run lint` - no errors or warnings
 - [ ] `npm run test` - all pass
+- [ ] New tests examine behavior (`behavior-tests` skill)
