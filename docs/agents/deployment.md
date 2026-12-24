@@ -6,9 +6,21 @@
 
 ### Required (Build Time)
 
-| Variable            | Description     | Example                        |
-| ------------------- | --------------- | ------------------------------ |
-| `VITE_API_BASE_URL` | Backend API URL | `https://api.expensio.com/api` |
+| Variable                | Description                                 | Example                        |
+| ----------------------- | ------------------------------------------- | ------------------------------ |
+| `VITE_API_BASE_URL`     | Backend API URL                             | `https://api.expensio.com/api` |
+| `VITE_API_PROXY_TARGET` | Target of the dev server proxy, with `http` | `http://localhost:3000`        |
+
+The build stops if one of these variables is not set.
+
+### Optional (Sentry)
+
+| Variable            | Description                                                 |
+| ------------------- | ----------------------------------------------------------- |
+| `VITE_SENTRY_DSN`   | The app sends errors to Sentry only if this is set          |
+| `SENTRY_AUTH_TOKEN` | Necessary to upload source maps. Do not add a VITE\_ prefix |
+| `SENTRY_ORG`        | Necessary to upload source maps                             |
+| `SENTRY_PROJECT`    | Necessary to upload source maps                             |
 
 ### For UI Testing
 
@@ -29,6 +41,7 @@ Edit `.env.local`:
 
 ```bash
 VITE_API_BASE_URL=http://localhost:3000/api
+VITE_API_PROXY_TARGET=http://localhost:3000
 ```
 
 ---
@@ -64,16 +77,18 @@ npm run format.fix
 
 ### Current Setup
 
-- **Platform:** GitHub Actions
-- **Config:** `.github/workflows/fly-deploy.yml`
-- **Hosting:** Fly.io
+- **Platform and hosting:** Vercel, through its GitHub integration
+- **Config:** `vercel.json` and the Vercel project settings
+- **Node.js version:** 24.x
 
 ### Pipeline Steps (Current)
 
-1. Push to main branch
-2. GitHub Actions triggered
-3. Build Docker image
-4. Deploy to Fly.io
+1. Push a commit to GitHub.
+2. Vercel runs `npm install` and `npm run build`.
+3. If the Sentry variables are set, the build uploads the source maps.
+4. Vercel deploys the `dist` folder. `main` goes to production. Other branches get a preview URL.
+
+`vercel.json` sends all paths to `index.html`, so that a reload of a client-side route works.
 
 ### Pipeline Improvements (Planned)
 
@@ -87,53 +102,6 @@ Future additions to the pipeline:
 2. **Build validation:**
    - Build must succeed
    - Bundle size check
-
----
-
-## Fly.io Configuration
-
-Config file: `fly.toml`
-
-```toml
-app = "expensio-frontend"
-primary_region = "iad"
-
-[build]
-
-[http_service]
-  internal_port = 80
-  force_https = true
-  auto_stop_machines = true
-  auto_start_machines = true
-```
-
-### Deploy Manually
-
-```bash
-# Login to Fly.io
-fly auth login
-
-# Deploy
-fly deploy
-```
-
----
-
-## Docker Configuration
-
-File: `Dockerfile`
-
-The app is containerized with:
-
-1. Node.js for building
-2. Nginx for serving static files
-
-### Build Docker Image Locally
-
-```bash
-docker build -t expensio-frontend .
-docker run -p 8080:80 expensio-frontend
-```
 
 ---
 
@@ -153,15 +121,13 @@ Before deploying:
 
 ## Rollback
 
-If deployment fails or issues are found:
+If a deployment has a problem:
 
-```bash
-# List recent deployments
-fly releases list
+1. Open the project in Vercel.
+2. Select the last good production deployment, and use the rollback function.
+3. Revert the commit on `main`.
 
-# Rollback to previous version
-fly deploy --image <previous-image>
-```
+An installed app gets the old version when it is opened online and its service worker updates.
 
 ---
 
@@ -175,21 +141,19 @@ Check for:
 - Network request failures
 - Console warnings
 
-### Fly.io Logs
+### Vercel Logs
 
-```bash
-# View recent logs
-fly logs
+Open the deployment in Vercel to see the build log.
 
-# Follow logs in real-time
-fly logs -f
-```
+### Sentry
+
+Sentry shows the errors of the deployed app, if `VITE_SENTRY_DSN` is set.
 
 ---
 
 ## Production Environment Notes
 
-- **HTTPS:** Enforced via Fly.io
-- **Static assets:** Served by Nginx with caching headers
+- **HTTPS:** Enforced by Vercel
+- **Static assets:** Served by Vercel
 - **API proxy:** Not configured - frontend calls API directly
 - **PWA:** Service worker enabled for offline support
