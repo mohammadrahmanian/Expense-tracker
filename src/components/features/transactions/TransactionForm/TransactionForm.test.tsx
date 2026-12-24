@@ -156,11 +156,13 @@ describe("TransactionForm", () => {
 
   beforeEach(() => {
     // Radix Switch uses ResizeObserver which is lost after vi.restoreAllMocks()
-    global.ResizeObserver = vi.fn().mockImplementation(() => ({
-      observe: vi.fn(),
-      unobserve: vi.fn(),
-      disconnect: vi.fn(),
-    }));
+    global.ResizeObserver = vi.fn().mockImplementation(function () {
+      return {
+        observe: vi.fn(),
+        unobserve: vi.fn(),
+        disconnect: vi.fn(),
+      };
+    });
     vi.mocked(useCategories).mockReturnValue({
       data: mockCategories,
       isLoading: false,

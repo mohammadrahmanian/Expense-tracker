@@ -38,7 +38,7 @@ Expensio is a personal finance management app that helps users:
 | ---------- | ----------------------- | ------- |
 | React      | UI Framework            | 18.x    |
 | TypeScript | Type Safety             | 5.x     |
-| Vite       | Build Tool & Dev Server | 5.x     |
+| Vite       | Build Tool & Dev Server | 8.x     |
 
 ### UI & Styling
 
