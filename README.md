@@ -47,7 +47,7 @@ A modern expense tracker with insights - visualize your spending patterns, track
 
 ## Prerequisites
 
-- **Node.js** >= 23.11.0
+- **Node.js** 24 LTS (24.15 or later)
 - **npm** or **yarn**
 - Backend API running (see [Backend Repository](https://github.com/mohammadrahmanian/Expense-tracker-be))
 

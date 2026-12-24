@@ -1,10 +1,10 @@
 import { sentryVitePlugin } from "@sentry/vite-plugin";
 import react from "@vitejs/plugin-react-swc";
-import path from "path";
+import { fileURLToPath } from "url";
 import { defineConfig, loadEnv } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
-import { validateEnv } from "./src/utils/validateEnv";
+import { validateEnv } from "./src/utils/validateEnv.ts";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -220,7 +220,7 @@ export default defineConfig(({ mode }) => {
     ],
     resolve: {
       alias: {
-        "@": path.resolve(__dirname, "./src"),
+        "@": fileURLToPath(new URL("./src", import.meta.url)),
       },
     },
     envPrefix: "VITE_", // This is the default, but being explicit
@@ -235,6 +235,8 @@ export default defineConfig(({ mode }) => {
       environment: "jsdom",
       setupFiles: ["./src/test/setup.ts"],
       css: true,
+      // Import CommonJS packages as Vite 8 does, so that tests find import errors
+      deps: { interopDefault: false },
     },
   };
 });
