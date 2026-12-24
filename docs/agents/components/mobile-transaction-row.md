@@ -1,6 +1,6 @@
 # MobileTransactionRow — Agent Context
 
-Token-efficient summary. Read this before editing anything in `src/components/transactions/mobile/MobileTransactionRow/`. Only open source files when you need details beyond what's here.
+Token-efficient summary. Read this before editing anything in `src/components/features/transactions/mobile/MobileTransactionRow/`. Only open source files when you need details beyond what's here.
 
 ## Purpose
 
@@ -10,7 +10,7 @@ One transaction row in the mobile transactions list. The user swipes the row fro
 
 - `MobileTransactionRow.tsx` — smart component. Props:
   `{ transaction: Transaction; category: Category; formatAmount: (amount: number) => string; isOpen: boolean; onOpenChange: (open: boolean) => void; onEdit: (transaction: Transaction) => void; onDelete: (id: string) => void }`.
-- Exported via `src/components/transactions/mobile/MobileTransactionRow/index.ts`.
+- Exported via `src/components/features/transactions/mobile/MobileTransactionRow/index.ts`.
 - Rendered by `MobileTransactionGroup` (one per transaction in a date group).
 
 ## Folder layout

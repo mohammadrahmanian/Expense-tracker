@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
 
-import { BottomTabBar } from "@/components/ui/bottom-tab-bar";
-import { FloatingActionButton } from "@/components/ui/floating-action-button";
 import { cn } from "@/lib/utils";
 
+import { BottomTabBar } from "./BottomTabBar";
 import { DashboardHeader } from "./DashboardHeader";
 import { DashboardLayoutProps } from "./DashboardLayout.types";
 import { DashboardSidebar } from "./DashboardSidebar";
+import { FloatingActionButton } from "./FloatingActionButton";
 
 export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   children,

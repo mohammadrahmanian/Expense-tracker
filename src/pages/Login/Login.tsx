@@ -6,8 +6,8 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { z } from "zod";
 
-import { AuthRedirect } from "@/components/AuthRedirect";
 import { AuthLayout } from "@/components/layouts/AuthLayout";
+import { AuthRedirect } from "@/components/routing/AuthRedirect";
 import { useAuth } from "@/contexts/AuthContext";
 import { isSafeReturnTo } from "@/lib/oauth.utils";
 

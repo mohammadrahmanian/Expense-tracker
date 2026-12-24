@@ -7,11 +7,18 @@
 ```
 src/
 ├── components/           # Reusable UI components
+│   ├── ui/              # Building blocks (shadcn/ui), no domain knowledge
+│   ├── shared/          # Used by 2+ features, can know the domain
+│   ├── features/        # One folder for each feature
+│   │   ├── categories/
+│   │   ├── dashboard/
+│   │   ├── oauth/
+│   │   ├── recurring/
+│   │   ├── reports/
+│   │   └── transactions/
 │   ├── layouts/         # DashboardLayout, AuthLayout
-│   ├── ui/              # shadcn/ui components (40+ components)
-│   ├── transactions/    # Transaction-specific components
-│   ├── recurring/       # Recurring transaction components
-│   └── ProtectedRoute.tsx
+│   ├── routing/         # AppRoutes, ProtectedRoute, AuthRedirect
+│   └── errors/          # ErrorBoundary, ErrorFallback
 │
 ├── contexts/            # React Context providers
 │   ├── AuthContext.tsx          # User authentication state
@@ -54,6 +61,15 @@ src/
 ├── App.tsx              # Main app with routing
 └── main.tsx             # Entry point
 ```
+
+### Component Import Rules
+
+The import direction is `features` → `shared` → `ui`. ESLint applies these rules (`no-restricted-imports`):
+
+- `ui` must not import from `shared`, `features`, `layouts` or `routing`.
+- `shared` must not import from `features`, `layouts` or `routing`.
+- A feature must not import from a different feature, `layouts` or `routing`. Move common components to `shared/` and common helpers to `src/lib/`.
+- `layouts` can import from `features`.
 
 ---
 
@@ -174,5 +190,6 @@ Success → invalidateQueries → UI updates automatically
 | Add query keys        | `src/lib/query-keys.ts`                      |
 | Add type              | `src/types/index.ts`                         |
 | Add page              | `src/pages/Xxx.tsx` + route in `src/App.tsx` |
-| Add shared component  | `src/components/ui/xxx.tsx`                  |
-| Add feature component | `src/components/{feature}/xxx.tsx`           |
+| Add UI building block | `src/components/ui/xxx.tsx`                  |
+| Add shared component  | `src/components/shared/Xxx/`                 |
+| Add feature component | `src/components/features/{feature}/Xxx/`     |

@@ -115,10 +115,12 @@ For UI testing with Playwright (when configured):
 ```
 src/
 ├── components/        # Reusable UI components
+│   ├── ui/           # Building blocks (shadcn/ui)
+│   ├── shared/       # Components used by 2+ features
+│   ├── features/     # Feature components (transactions, recurring, ...)
 │   ├── layouts/      # Layout components
-│   ├── ui/           # shadcn/ui components
-│   ├── transactions/ # Transaction-related components
-│   └── recurring/    # Recurring transaction components
+│   ├── routing/      # Routes and route guards
+│   └── errors/       # Error boundaries and fallbacks
 ├── contexts/         # React contexts (Currency, DataRefresh)
 ├── hooks/            # Custom React hooks
 ├── lib/              # Utility functions

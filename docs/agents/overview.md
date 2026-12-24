@@ -19,14 +19,14 @@ Expensio is a personal finance management app that helps users:
 
 ## Core Features
 
-| Feature       | Description                                              | Primary Location                            |
-| ------------- | -------------------------------------------------------- | ------------------------------------------- |
-| Quick Expense | FAB with predefined categories (Food, Health, Household) | `src/components/ui/quick-expense-modal.tsx` |
-| Dashboard     | Balance, income, expenses, savings overview              | `src/pages/Dashboard.tsx`                   |
-| Transactions  | CRUD with filtering, sorting, pagination                 | `src/pages/Transactions.tsx`                |
-| Recurring     | Automated scheduling (daily/weekly/monthly/yearly)       | `src/pages/RecurringTransactions.tsx`       |
-| Reports       | Charts showing spending trends and breakdowns            | `src/pages/Reports.tsx`                     |
-| Categories    | Custom categories with color coding                      | `src/pages/Categories.tsx`                  |
+| Feature       | Description                                              | Primary Location                                          |
+| ------------- | -------------------------------------------------------- | --------------------------------------------------------- |
+| Quick Expense | FAB with predefined categories (Food, Health, Household) | `src/components/features/transactions/QuickExpenseModal/` |
+| Dashboard     | Balance, income, expenses, savings overview              | `src/pages/Dashboard.tsx`                                 |
+| Transactions  | CRUD with filtering, sorting, pagination                 | `src/pages/Transactions.tsx`                              |
+| Recurring     | Automated scheduling (daily/weekly/monthly/yearly)       | `src/pages/RecurringTransactions.tsx`                     |
+| Reports       | Charts showing spending trends and breakdowns            | `src/pages/Reports.tsx`                                   |
+| Categories    | Custom categories with color coding                      | `src/pages/Categories.tsx`                                |
 
 ---
 

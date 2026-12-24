@@ -72,7 +72,7 @@ Automated transactions on a schedule.
 
 ## Quick Expense Modal
 
-Location: `src/components/ui/quick-expense-modal.tsx`
+Location: `src/components/features/transactions/QuickExpenseModal/`
 
 Provides fast expense entry for common categories.
 

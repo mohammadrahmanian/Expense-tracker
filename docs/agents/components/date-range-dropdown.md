@@ -1,6 +1,6 @@
 # DateRangeDropdown — Agent Context
 
-Token-efficient summary. Read this before editing anything in `src/components/transactions/DateRangeDropdown/` or `src/components/transactions/DateRangeCalendarPanel/`. Only open source files when you need details beyond what's here.
+Token-efficient summary. Read this before editing anything in `src/components/features/transactions/DateRangeDropdown/` or `src/components/features/transactions/DateRangeCalendarPanel/`. Only open source files when you need details beyond what's here.
 
 ## Purpose
 
@@ -9,8 +9,8 @@ Date filter control used on the Transactions page. Lets the user pick a preset (
 ## Entry point
 
 - `DateRangeDropdown.tsx` — smart component. Props: `{ preset, startDate, endDate, onPresetChange, onCustomDateSelect, onCustomRangeSelect, variant?: "default" | "pill" }`.
-- Exported via `src/components/transactions/DateRangeDropdown/index.ts`.
-- The calendar UI itself is shared via `src/components/transactions/DateRangeCalendarPanel/` (used here and by `FilterDateSection` in the mobile Filters bottomsheet).
+- Exported via `src/components/features/transactions/DateRangeDropdown/index.ts`.
+- The calendar UI itself is shared via `src/components/features/transactions/DateRangeCalendarPanel/` (used here and by `FilterDateSection` in the mobile Filters bottomsheet).
 
 ## Folder layout
 

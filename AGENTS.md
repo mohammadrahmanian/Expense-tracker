@@ -111,6 +111,19 @@ export const transactionsService = {
 axios.get("/api/transactions");
 ```
 
+### Component Folders
+
+| Folder                               | Content                                         |
+| ------------------------------------ | ----------------------------------------------- |
+| `src/components/ui/`                 | Building blocks, no domain knowledge            |
+| `src/components/shared/`             | Components for 2+ features, can know the domain |
+| `src/components/features/{feature}/` | Components for one feature                      |
+| `src/components/layouts/`            | Page shells                                     |
+| `src/components/routing/`            | Routes and route guards                         |
+| `src/components/errors/`             | Error boundaries and fallbacks                  |
+
+The import direction is `features` → `shared` → `ui`. A feature must not import from a different feature. ESLint applies this rule. See [architecture](docs/agents/architecture.md).
+
 ### Component Size & Structure
 
 **Max 100 lines per component `.tsx` file.** Applies to new components and existing ones when modified. If a component exceeds 100 lines, decompose it.
@@ -215,11 +228,11 @@ Before reading a component's source, check this table. Each entry points to a sh
 4. When adding a new non-trivial component, create a new entry here and a matching `docs/agents/components/<name>.md` following the same shape (Purpose, Entry point, Folder layout, State & data flow, Schema if any, Submit/flow, UI notes, Common edit recipes).
 5. Never cite or rely on this table for information it doesn't contain — fall back to reading source.
 
-| Component              | Path                                                       | Context file                                                                  |
-| ---------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `QuickExpenseModal`    | `src/components/transactions/QuickExpenseModal/`           | [quick-expense-modal.md](docs/agents/components/quick-expense-modal.md)       |
-| `DateRangeDropdown`    | `src/components/transactions/DateRangeDropdown/`           | [date-range-dropdown.md](docs/agents/components/date-range-dropdown.md)       |
-| `MobileTransactionRow` | `src/components/transactions/mobile/MobileTransactionRow/` | [mobile-transaction-row.md](docs/agents/components/mobile-transaction-row.md) |
+| Component              | Path                                                                | Context file                                                                  |
+| ---------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `QuickExpenseModal`    | `src/components/features/transactions/QuickExpenseModal/`           | [quick-expense-modal.md](docs/agents/components/quick-expense-modal.md)       |
+| `DateRangeDropdown`    | `src/components/features/transactions/DateRangeDropdown/`           | [date-range-dropdown.md](docs/agents/components/date-range-dropdown.md)       |
+| `MobileTransactionRow` | `src/components/features/transactions/mobile/MobileTransactionRow/` | [mobile-transaction-row.md](docs/agents/components/mobile-transaction-row.md) |
 
 ---
 

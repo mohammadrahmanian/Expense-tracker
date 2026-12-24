@@ -1,8 +1,8 @@
 import { type FC } from "react";
 
-import { QuickActionsCard } from "@/components/recurring/detail/QuickActionsCard";
-import { ScheduleDetailsCard } from "@/components/recurring/detail/ScheduleDetailsCard";
-import { UpcomingOccurrencesCard } from "@/components/recurring/detail/UpcomingOccurrencesCard";
+import { QuickActionsCard } from "@/components/features/recurring/detail/QuickActionsCard";
+import { ScheduleDetailsCard } from "@/components/features/recurring/detail/ScheduleDetailsCard";
+import { UpcomingOccurrencesCard } from "@/components/features/recurring/detail/UpcomingOccurrencesCard";
 import type { Category, RecurringStatus, RecurringTransaction } from "@/types";
 
 import { RecurringDetailHero } from "./RecurringDetailHero";

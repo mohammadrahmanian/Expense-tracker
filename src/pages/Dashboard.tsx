@@ -1,10 +1,10 @@
 import { useMemo } from "react";
 
-import { DashboardErrorAlert } from "@/components/dashboard/DashboardErrorAlert";
-import { ExpenseByCategory } from "@/components/dashboard/ExpenseByCategory";
-import { RecentTransactions } from "@/components/dashboard/RecentTransactions";
-import { SavingsProgress } from "@/components/dashboard/SavingsProgress";
-import { StatsCards } from "@/components/dashboard/StatsCards";
+import { DashboardErrorAlert } from "@/components/features/dashboard/DashboardErrorAlert";
+import { ExpenseByCategory } from "@/components/features/dashboard/ExpenseByCategory";
+import { RecentTransactions } from "@/components/features/dashboard/RecentTransactions";
+import { SavingsProgress } from "@/components/features/dashboard/SavingsProgress";
+import { StatsCards } from "@/components/features/dashboard/StatsCards";
 import { DashboardLayout } from "@/components/layouts/DashboardLayout";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import { useCategories } from "@/hooks/queries/useCategories";

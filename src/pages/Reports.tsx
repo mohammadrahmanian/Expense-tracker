@@ -1,13 +1,13 @@
 import { type FC, useMemo, useState } from "react";
 
+import { CategoryBreakdownChart } from "@/components/features/reports/CategoryBreakdownChart";
+import { IncomeVsExpensesChart } from "@/components/features/reports/IncomeVsExpensesChart";
+import { MonthlyComparisonChart } from "@/components/features/reports/MonthlyComparisonChart";
+import { ReportsErrorAlert } from "@/components/features/reports/ReportsErrorAlert";
+import { ReportsPieCharts } from "@/components/features/reports/ReportsPieCharts";
+import { ReportsSummaryStats } from "@/components/features/reports/ReportsSummaryStats";
+import { TimeRangePicker } from "@/components/features/reports/TimeRangePicker";
 import { DashboardLayout } from "@/components/layouts/DashboardLayout";
-import { CategoryBreakdownChart } from "@/components/reports/CategoryBreakdownChart";
-import { IncomeVsExpensesChart } from "@/components/reports/IncomeVsExpensesChart";
-import { MonthlyComparisonChart } from "@/components/reports/MonthlyComparisonChart";
-import { ReportsErrorAlert } from "@/components/reports/ReportsErrorAlert";
-import { ReportsPieCharts } from "@/components/reports/ReportsPieCharts";
-import { ReportsSummaryStats } from "@/components/reports/ReportsSummaryStats";
-import { TimeRangePicker } from "@/components/reports/TimeRangePicker";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import { useReports } from "@/hooks/queries/useReports";
 import {

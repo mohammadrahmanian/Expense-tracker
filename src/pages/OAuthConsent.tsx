@@ -7,8 +7,8 @@ import {
   useSearchParams,
 } from "react-router-dom";
 
+import { OAuthConsentContent } from "@/components/features/oauth/OAuthConsentContent";
 import { AuthLayout } from "@/components/layouts/AuthLayout";
-import { OAuthConsentContent } from "@/components/oauth/OAuthConsentContent";
 import { useAuth } from "@/contexts/AuthContext";
 import { useOAuthDecision } from "@/hooks/mutations/useOAuthDecision";
 import { useOAuthConsentInfo } from "@/hooks/queries/useOAuthConsentInfo";
