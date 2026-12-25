@@ -31,11 +31,11 @@ A test must examine what the code does for its user. A test must not examine how
 | Our components, hooks, contexts, services and utilities               | Use the real code                                                     |
 | React Router, TanStack Query, React Hook Form, Zod, axios, Sentry SDK | Use the real library                                                  |
 | The backend                                                           | Use a local HTTP server that gives the responses                      |
-| Sentry server                                                         | Use a transport that collects the data                                |
+| Sentry server                                                         | Use a local HTTP server, and keep the real Sentry setup of the app    |
 | Time                                                                  | Use `vi.useFakeTimers()` and `vi.setSystemTime()`                     |
 | Browser functions that jsdom does not have                            | Add a small stub. Use `src/test/setup.ts` if many tests need the stub |
 
-Use `startHttpServer` from `src/test/http-server.ts` for the local HTTP server. `src/services/api-client.test.tsx` shows how to use it, and shows the Sentry transport. `src/main.test.tsx` shows a test of the full app.
+Use `startHttpServer` from `src/test/http-server.ts` for the local HTTP server. `src/services/api-client.test.tsx` shows how to use it. `src/main.test.tsx` shows a test of the full app with a local server for Sentry.
 
 Do not mock our own code. If a test is not possible without such a mock, stop and tell the user the reason.
 

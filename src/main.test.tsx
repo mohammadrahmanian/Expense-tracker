@@ -1,82 +1,125 @@
 import * as Sentry from "@sentry/react";
-import { afterAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { screen, userEvent, waitFor } from "@/test/test-utils";
 
 const REQUEST_ID = "secret-request-id";
+const PASSWORD = "test-password";
+const CONSENT_LINK = `/oauth/consent?request_id=${REQUEST_ID}&source=app`;
+const LOGGED_IN = {
+  status: 200,
+  body: { user: { id: "1", name: "Test", email: "a@example.com" } },
+};
 
 const server = await vi.hoisted(async () => {
   const { startHttpServer } = await import("@/test/http-server");
-  const state = { loginStatus: 500 };
-  const apiUrls: string[] = [];
-  const sentryReports: string[] = [];
+  const responses: Record<string, { status: number; body?: unknown }> = {};
+  const received = { byApi: "", bySentry: "" };
 
   const { host, close } = await startHttpServer(({ url, body }) => {
     if (url.includes("/envelope/")) {
-      if (body.includes('"exception"')) sentryReports.push(body);
+      received.bySentry += body;
       return { status: 200 };
     }
-    apiUrls.push(url);
-    if (url === "/api/users/me") return { status: 401 };
-    if (url === "/api/users/login") {
-      return {
-        status: state.loginStatus,
-        body: { user: { id: "1", name: "Test", email: "a@example.com" } },
-      };
-    }
-    return { status: 500 };
+    received.byApi += url + body;
+    return responses[url.split("?")[0]] ?? { status: 500 };
   });
   vi.stubEnv("VITE_API_BASE_URL", `http://${host}/api`);
   vi.stubEnv("VITE_SENTRY_DSN", `http://key@${host}/1`);
 
-  return { state, apiUrls, sentryReports, close };
+  return { responses, received, close };
 });
 
-afterAll(() => {
-  server.close();
-  vi.unstubAllEnvs();
-  vi.unstubAllGlobals();
-});
-
-const openAppAt = async (path: string) => {
-  vi.stubGlobal("CSS", { supports: () => false });
+const openAppWithSentryLogsAt = async (path: string) => {
   window.history.replaceState(null, "", path);
   document.body.innerHTML = '<div id="root"></div>';
+  vi.resetModules();
   await import("./main");
+  Sentry.init({ ...Sentry.getClient()!.getOptions(), enableLogs: true });
 };
 
-const reportFor = (path: string) =>
+const logIn = async () => {
+  await userEvent.type(await screen.findByLabelText(/email/i), "a@example.com");
+  await userEvent.type(screen.getByLabelText(/^password/i), PASSWORD);
+  await userEvent.click(screen.getByRole("button", { name: /^sign in$/i }));
+};
+
+const sentryReceives = (...texts: string[]) =>
   waitFor(
-    () => {
-      const report = server.sentryReports.find((body) =>
-        body.includes(`"url":"${window.location.origin}${path}`),
-      );
-      expect(report).toBeDefined();
-      return report!;
+    async () => {
+      await Sentry.flush();
+      texts.forEach((text) => expect(server.received.bySentry).toContain(text));
     },
     { timeout: 5000 },
   );
 
-describe("error reports for a person who opens an OAuth link", () => {
-  it("contain the page but not the request ID, before and after the login", async () => {
-    await openAppAt(`/oauth/consent?request_id=${REQUEST_ID}&source=app`);
+describe("data that Sentry receives", () => {
+  beforeEach(() => {
+    vi.stubGlobal("CSS", { supports: () => false });
+    Sentry.getIsolationScope().clearBreadcrumbs();
+    server.received.byApi = "";
+    server.received.bySentry = "";
+    server.responses["/api/users/me"] = { status: 401 };
+  });
 
-    await userEvent.type(
-      await screen.findByLabelText(/email/i),
-      "a@example.com",
+  afterAll(() => {
+    server.close();
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("does not contain the password when a login fails", async () => {
+    server.responses["/api/users/login"] = { status: 500 };
+    await openAppWithSentryLogsAt("/login");
+
+    await logIn();
+    await sentryReceives('"exception"', "[AUTH:login]");
+
+    expect(server.received.byApi).toContain(PASSWORD);
+    expect(server.received.bySentry).not.toContain(PASSWORD);
+  }, 20000);
+
+  it("contains the login page but not the request ID when a person opens an OAuth link and the login fails", async () => {
+    server.responses["/api/users/login"] = { status: 500 };
+    await openAppWithSentryLogsAt(CONSENT_LINK);
+
+    await logIn();
+    await sentryReceives('"exception"', "/login?returnTo=", "source%3Dapp");
+
+    expect(server.received.bySentry).not.toContain(REQUEST_ID);
+  }, 20000);
+
+  it("does not contain the request ID when the approval of an OAuth request fails", async () => {
+    server.responses["/api/users/me"] = LOGGED_IN;
+    server.responses["/oauth/authorize/info"] = {
+      status: 200,
+      body: { clientName: "Test app", scope: null },
+    };
+    server.responses["/oauth/authorize/decision"] = { status: 500 };
+    await openAppWithSentryLogsAt(CONSENT_LINK);
+
+    await userEvent.click(
+      await screen.findByRole("button", { name: /approve/i }),
     );
-    await userEvent.type(screen.getByLabelText(/^password/i), "test-password");
-    await userEvent.click(screen.getByRole("button", { name: /^sign in$/i }));
-    const loginReport = await reportFor("/login");
+    await sentryReceives('"exception"', "[OAUTH:submit oauth decision]");
 
-    server.state.loginStatus = 200;
-    await userEvent.click(screen.getByRole("button", { name: /^sign in$/i }));
-    const consentReport = await reportFor("/oauth/consent");
-    await Sentry.flush();
+    expect(server.received.byApi).toContain(`"request_id":"${REQUEST_ID}"`);
+    expect(server.received.bySentry).not.toContain(REQUEST_ID);
+  }, 20000);
 
-    expect(server.apiUrls.join()).toContain(REQUEST_ID);
-    expect(loginReport).toContain("source%3Dapp");
-    expect(consentReport).toContain("source=app");
-    expect(server.sentryReports.join()).not.toContain(REQUEST_ID);
+  it("contains the consent page but not the request ID when the OAuth request does not load", async () => {
+    server.responses["/api/users/me"] = LOGGED_IN;
+    server.responses["/oauth/authorize/info"] = { status: 500 };
+    await openAppWithSentryLogsAt(CONSENT_LINK);
+
+    await sentryReceives(
+      '"exception"',
+      "[OAUTH:fetch oauth consent info]",
+      "/oauth/consent?",
+      "source=app",
+    );
+
+    expect(server.received.byApi).toContain(`request_id=${REQUEST_ID}`);
+    expect(server.received.bySentry).not.toContain(REQUEST_ID);
   }, 20000);
 });
