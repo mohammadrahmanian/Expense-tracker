@@ -13,7 +13,7 @@ type NotesFieldProps = {
 };
 
 export const NotesField: FC<NotesFieldProps> = ({ register, error }) => (
-  <div className="space-y-2">
+  <div className="[&>*+*]:mt-2">
     <Label htmlFor="description">Notes (optional)</Label>
     <Textarea
       id="description"

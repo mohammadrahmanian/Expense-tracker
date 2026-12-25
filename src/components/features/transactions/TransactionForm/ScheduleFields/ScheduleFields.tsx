@@ -34,7 +34,7 @@ export const ScheduleFields: FC<ScheduleFieldsProps> = ({ form }) => {
           <Label htmlFor="recurring">Recurring transaction</Label>
         </div>
         {watchIsRecurring && (
-          <div className="space-y-2">
+          <div className="[&>*+*]:mt-2">
             <Label>Frequency</Label>
             <Select
               value={watch("recurrenceFrequency")}

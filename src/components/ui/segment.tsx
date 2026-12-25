@@ -18,7 +18,7 @@ const Segment = React.forwardRef<
 Segment.displayName = "Segment";
 
 const segmentItemVariants = cva(
-  "flex h-8 min-w-[6rem] flex-1 basis-0 shrink-0 items-center justify-center whitespace-nowrap rounded-sm border border-transparent px-4 text-[13px] font-semibold text-neutral-600 transition-colors hover:bg-neutral-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 dark:text-neutral-400 dark:hover:bg-neutral-700/60",
+  "flex h-8 min-w-24 flex-1 basis-0 shrink-0 items-center justify-center whitespace-nowrap rounded-sm border border-transparent px-4 text-[13px] font-semibold text-neutral-600 transition-colors hover:bg-neutral-200/60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 dark:text-neutral-400 dark:hover:bg-neutral-700/60",
   {
     variants: {
       variant: {

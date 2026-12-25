@@ -61,7 +61,7 @@ export const QuickIncomeCategorySelect: FC<QuickIncomeCategorySelectProps> = ({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="[&>*+*]:mt-4">
       <span className="text-overline text-neutral-500 uppercase tracking-[1.5px]">
         Category
       </span>

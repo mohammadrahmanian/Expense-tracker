@@ -12,7 +12,7 @@ type FormInputProps = {
 
 export const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
   ({ label, error, required, id, className, ...inputProps }, ref) => (
-    <div className="space-y-2">
+    <div className="[&>*+*]:mt-2">
       <Label htmlFor={id}>
         {label}
         {required && <span className="text-red-500"> *</span>}

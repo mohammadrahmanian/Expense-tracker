@@ -60,7 +60,7 @@ const Register: React.FC = () => {
         subtitle="Sign up to start tracking your expenses"
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div className="space-y-2">
+          <div className="[&>*+*]:mt-2">
             <Label htmlFor="name">Full Name</Label>
             <Input
               id="name"
@@ -74,7 +74,7 @@ const Register: React.FC = () => {
             )}
           </div>
 
-          <div className="space-y-2">
+          <div className="[&>*+*]:mt-2">
             <Label htmlFor="email">Email</Label>
             <Input
               id="email"
@@ -88,7 +88,7 @@ const Register: React.FC = () => {
             )}
           </div>
 
-          <div className="space-y-2">
+          <div className="[&>*+*]:mt-2">
             <Label htmlFor="password">Password</Label>
             <Input
               id="password"
@@ -104,7 +104,7 @@ const Register: React.FC = () => {
             )}
           </div>
 
-          <div className="space-y-2">
+          <div className="[&>*+*]:mt-2">
             <Label htmlFor="confirmPassword">Confirm Password</Label>
             <Input
               id="confirmPassword"

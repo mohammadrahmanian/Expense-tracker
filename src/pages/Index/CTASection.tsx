@@ -24,7 +24,7 @@ export const CTASection: FC = () => (
     variants={{ show: { transition: { staggerChildren: 0.12 } } }}
   >
     <motion.div variants={fadeUp} className="flex justify-center mb-14">
-      <div className="w-16 h-px bg-gradient-to-r from-transparent via-emerald-300 to-transparent" />
+      <div className="w-16 h-px bg-linear-to-r from-transparent via-emerald-300 to-transparent" />
     </motion.div>
 
     <motion.h2

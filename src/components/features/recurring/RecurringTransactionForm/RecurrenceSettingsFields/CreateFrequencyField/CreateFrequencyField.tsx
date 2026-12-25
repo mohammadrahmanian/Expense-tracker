@@ -28,7 +28,7 @@ export const CreateFrequencyField: FC<CreateFrequencyFieldProps> = ({
   } = form;
 
   return (
-    <div className="space-y-2">
+    <div className="[&>*+*]:mt-2">
       <Label>
         Frequency <span className="text-danger-500">*</span>
       </Label>

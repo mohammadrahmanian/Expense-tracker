@@ -3,7 +3,7 @@ import { type FC } from "react";
 const shapes = [
   {
     className:
-      "w-64 h-64 rounded-full bg-emerald-100/60 top-[8%] left-[5%] blur-sm",
+      "w-64 h-64 rounded-full bg-emerald-100/60 top-[8%] left-[5%] blur-xs",
     animation: "float-drift 8s ease-in-out infinite",
   },
   {
@@ -18,7 +18,7 @@ const shapes = [
   },
   {
     className:
-      "w-52 h-52 rounded-3xl bg-emerald-50/70 top-[60%] right-[3%] -rotate-6 blur-sm",
+      "w-52 h-52 rounded-3xl bg-emerald-50/70 top-[60%] right-[3%] -rotate-6 blur-xs",
     animation: "float-drift-alt 9s ease-in-out infinite 0.5s",
   },
   {

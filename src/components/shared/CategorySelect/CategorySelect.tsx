@@ -39,7 +39,7 @@ export const CategorySelect: FC<CategorySelectProps> = ({
   const selected = categories.find((category) => category.id === value);
 
   return (
-    <div className="space-y-2">
+    <div className="[&>*+*]:mt-2">
       <Label>
         Category{required && <span className="text-danger-500"> *</span>}
       </Label>

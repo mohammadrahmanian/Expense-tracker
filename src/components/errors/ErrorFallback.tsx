@@ -59,9 +59,9 @@ export function ErrorFallback({
 
   return (
     <div className="flex items-center justify-center py-10 px-4">
-      <div className="w-full max-w-2xl rounded-2xl border border-border/60 bg-white/80 p-6 shadow-xl shadow-slate-900/5 backdrop-blur dark:bg-slate-900/80">
+      <div className="w-full max-w-2xl rounded-2xl border border-border/60 bg-white/80 p-6 shadow-xl shadow-slate-900/5 backdrop-blur-sm dark:bg-slate-900/80">
         <div className="flex items-start gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 via-sky-500 to-emerald-400 text-white shadow-lg shadow-indigo-500/30">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-linear-to-br from-indigo-500 via-sky-500 to-emerald-400 text-white shadow-lg shadow-indigo-500/30">
             <Sparkles className="h-6 w-6" aria-hidden />
           </div>
           <div className="flex-1 space-y-2">
@@ -98,7 +98,7 @@ export function ErrorFallback({
               <button
                 type="button"
                 onClick={() => setShowDuckTip((prev) => !prev)}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500/10 via-sky-500/10 to-indigo-500/10 px-3 py-1 text-xs font-medium text-emerald-700 transition hover:from-emerald-500/20 hover:via-sky-500/20 hover:to-indigo-500/20 dark:text-emerald-200"
+                className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-emerald-500/10 via-sky-500/10 to-indigo-500/10 px-3 py-1 text-xs font-medium text-emerald-700 transition hover:from-emerald-500/20 hover:via-sky-500/20 hover:to-indigo-500/20 dark:text-emerald-200"
               >
                 <span className="text-lg" role="img" aria-label="rubber duck">
                   🦆

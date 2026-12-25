@@ -11,7 +11,7 @@ type MobileTransactionRowActionsProps = {
 };
 
 const ACTION_BUTTON_CLASS =
-  "flex h-full w-20 flex-col items-center justify-center gap-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
+  "flex h-full w-20 flex-col items-center justify-center gap-1 text-xs font-medium focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
 
 export const MobileTransactionRowActions: FC<
   MobileTransactionRowActionsProps

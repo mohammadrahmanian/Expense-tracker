@@ -12,7 +12,7 @@ const RECORD_LABEL = {
 export const QuickCategoryEmptyState: FC<QuickCategoryEmptyStateProps> = ({
   transactionKind,
 }) => (
-  <div className="space-y-4">
+  <div className="[&>*+*]:mt-4">
     <span className="text-overline text-neutral-500 uppercase tracking-[1.5px]">
       Category
     </span>

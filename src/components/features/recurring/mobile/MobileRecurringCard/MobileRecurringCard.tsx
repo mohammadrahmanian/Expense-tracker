@@ -41,7 +41,7 @@ export const MobileRecurringCard: FC<MobileRecurringCardProps> = ({
       <Link
         to={`/recurring-transactions/${transaction.id}`}
         aria-label={transaction.title}
-        className="absolute inset-0 z-0 rounded-[inherit] ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="absolute inset-0 z-0 rounded-[inherit] ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       />
       <MobileRecurringCardTopRow
         transaction={transaction}

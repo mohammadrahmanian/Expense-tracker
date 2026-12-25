@@ -94,12 +94,12 @@ export const FormPanel: FC<FormPanelProps> = ({
         <Button
           type="button"
           variant="outline"
-          className="min-w-[7rem]"
+          className="min-w-28"
           onClick={onCancel}
         >
           Cancel
         </Button>
-        <Button type="submit" disabled={isSubmitting} className="min-w-[10rem]">
+        <Button type="submit" disabled={isSubmitting} className="min-w-40">
           {editingCategory ? "Update category" : "Create category"}
         </Button>
       </footer>

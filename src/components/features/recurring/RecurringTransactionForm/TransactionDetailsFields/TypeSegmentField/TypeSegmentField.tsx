@@ -14,7 +14,7 @@ export const TypeSegmentField: FC<TypeSegmentFieldProps> = ({
   value,
   onChange,
 }) => (
-  <div className="space-y-2">
+  <div className="[&>*+*]:mt-2">
     <Label>Transaction type</Label>
     <Segment
       value={value}

@@ -66,7 +66,7 @@ export const DateSelect: FC<DateSelectProps> = ({
   };
 
   return (
-    <div className="space-y-2">
+    <div className="[&>*+*]:mt-2">
       {label && (
         <Label>
           {label}

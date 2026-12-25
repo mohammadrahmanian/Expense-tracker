@@ -18,7 +18,7 @@ export const RecentTransactionItem: FC<RecentTransactionItemProps> = ({
   formatAmount,
 }) => (
   <div className="flex items-center gap-3 rounded-lg bg-surface dark:bg-neutral-800 p-4 border border-neutral-200 dark:border-neutral-700">
-    <div className="flex-shrink-0 w-9 h-9 rounded-full bg-gold-50 dark:bg-gold-500/10 flex items-center justify-center">
+    <div className="shrink-0 w-9 h-9 rounded-full bg-gold-50 dark:bg-gold-500/10 flex items-center justify-center">
       <TransactionTypeIcon type={transaction.type} size="md" />
     </div>
     <div className="flex-1 min-w-0">
@@ -32,7 +32,7 @@ export const RecentTransactionItem: FC<RecentTransactionItemProps> = ({
     </div>
     <span
       className={cn(
-        "text-base font-bold flex-shrink-0",
+        "text-base font-bold shrink-0",
         transaction.type === "INCOME" ? "text-success-500" : "text-danger-500",
       )}
     >
