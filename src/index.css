@@ -1,6 +1,208 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is(.dark *));
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= --theme(--breakpoint-sm)) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@theme {
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+
+  --text-display: 2.5rem;
+  --text-display--line-height: 1.1;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: 1.5rem;
+  --text-h1--line-height: 1.25;
+  --text-h1--font-weight: 600;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: 1.125rem;
+  --text-h2--line-height: 1.35;
+  --text-h2--font-weight: 600;
+  --text-h2--letter-spacing: -0.01em;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 400;
+  --text-overline: 0.6875rem;
+  --text-overline--line-height: 1.45;
+  --text-overline--font-weight: 600;
+  --text-overline--letter-spacing: 0.1em;
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-bg: hsl(var(--primary-bg));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --color-surface: #fffdf8;
+
+  --color-neutral-50: #faf6f1;
+  --color-neutral-100: #f5f0e8;
+  --color-neutral-200: #e8e2d8;
+  --color-neutral-300: #d7cec2;
+  --color-neutral-400: #b9aea1;
+  --color-neutral-500: #9c958e;
+  --color-neutral-600: #6b6560;
+  --color-neutral-700: #4b4641;
+  --color-neutral-800: #2c2c28;
+  --color-neutral-900: #1a1a18;
+
+  --color-gold-50: #fdf6e8;
+  --color-gold-100: #f0deb0;
+  --color-gold-200: #e2c878;
+  --color-gold-300: #d4a94e;
+  --color-gold-400: #c9a030;
+  --color-gold-500: #b8860b;
+  --color-gold-600: #996f00;
+  --color-gold-700: #7a5800;
+  --color-gold-800: #624800;
+  --color-gold-900: #4a3500;
+
+  --color-success-50: #e8f5ec;
+  --color-success-100: #eaf6ee;
+  --color-success-300: #a8d7b3;
+  --color-success-500: #2d8c45;
+  --color-success-700: #1e5f2f;
+
+  --color-warning-50: #fff8e1;
+  --color-warning-100: #fff5db;
+  --color-warning-300: #e0c97a;
+  --color-warning-500: #8b7a2b;
+  --color-warning-700: #5e531d;
+
+  --color-danger-50: #fdeaea;
+  --color-danger-100: #fdecec;
+  --color-danger-300: #e79d96;
+  --color-danger-500: #c0392b;
+  --color-danger-700: #8a281e;
+
+  --color-info-100: #ebf4ff;
+  --color-info-300: #90cdf4;
+  --color-info-500: #2b6cb0;
+  --color-info-700: #1a4971;
+
+  --radius-lg: 14px;
+  --radius-md: 8px;
+  --radius-sm: 4px;
+  --radius-xl: 16px;
+  --radius-icon: 12px;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-collapsible-down: collapsible-down 0.2s ease-out;
+  --animate-collapsible-up: collapsible-up 0.15s ease-in;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes collapsible-down {
+    from {
+      height: 0;
+      opacity: 0;
+    }
+    to {
+      height: var(--radix-collapsible-content-height);
+      opacity: 1;
+    }
+  }
+  @keyframes collapsible-up {
+    from {
+      height: var(--radix-collapsible-content-height);
+      opacity: 1;
+    }
+    to {
+      height: 0;
+      opacity: 0;
+    }
+  }
+}
+
+@utility animate-slide-in-from-bottom {
+  animation: slide-in-from-bottom 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@utility animate-slide-out-to-bottom {
+  animation: slide-out-to-bottom 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Safe area bottom padding with legacy support */
+@utility pb-safe-bottom {
+  padding-bottom: constant(safe-area-inset-bottom); /* iOS 11.0-11.2 */
+  padding-bottom: env(safe-area-inset-bottom); /* iOS 11.2+ */
+}
+
+/* Ensure mobile bottom sheets don't go beyond viewport */
+@utility mobile-safe-bottom {
+  @media (max-width: 640px) {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
 
 @layer base {
   :root {
@@ -87,8 +289,17 @@
 }
 
 @layer base {
-  * {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
     @apply border-border;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 
   body {
@@ -103,27 +314,6 @@
     }
     to {
       transform: translateY(100%);
-    }
-  }
-
-  .animate-slide-in-from-bottom {
-    animation: slide-in-from-bottom 0.3s cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  .animate-slide-out-to-bottom {
-    animation: slide-out-to-bottom 0.2s cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  /* Safe area bottom padding with legacy support */
-  .pb-safe-bottom {
-    padding-bottom: constant(safe-area-inset-bottom); /* iOS 11.0-11.2 */
-    padding-bottom: env(safe-area-inset-bottom); /* iOS 11.2+ */
-  }
-
-  /* Ensure mobile bottom sheets don't go beyond viewport */
-  @media (max-width: 640px) {
-    .mobile-safe-bottom {
-      padding-bottom: env(safe-area-inset-bottom);
     }
   }
 }

@@ -53,7 +53,7 @@ export const QuickExpenseFields: FC<QuickExpenseFieldsProps> = ({
         error={errors.categoryName?.message}
       />
 
-      <div className="space-y-4">
+      <div className="[&>*+*]:mt-4">
         <QuickExpenseAmountField
           register={register}
           currencySymbol={currencySymbol}

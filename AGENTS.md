@@ -75,7 +75,7 @@ const form = useForm<FormData>({
 <div className="bg-white text-black">
 ```
 
-**Never use raw hex color codes in class names.** Always use the design system color tokens defined in `tailwind.config.ts`.
+**Never use raw hex color codes in class names.** Always use the design system color tokens defined in the `@theme` block of `src/index.css`.
 
 **Always use the reusable `Card` component** from `@/components/ui/card` when implementing a card container. Never recreate card styles with raw `div` elements.
 

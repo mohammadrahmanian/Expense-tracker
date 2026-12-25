@@ -47,7 +47,7 @@ export const FilterBottomsheetContent: FC<FilterBottomsheetContentProps> = ({
           Reset All
         </button>
       </div>
-      <div className="flex flex-col gap-5 divide-y divide-border dark:divide-neutral-700">
+      <div className="flex flex-col gap-5 [&>*+*]:border-t dark:[&>*+*]:border-neutral-700">
         <FilterChipGroup
           label="Transaction Type"
           options={TYPE_OPTIONS}

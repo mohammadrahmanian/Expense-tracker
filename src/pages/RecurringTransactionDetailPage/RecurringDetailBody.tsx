@@ -45,7 +45,7 @@ export const RecurringDetailBody: FC<RecurringDetailBodyProps> = ({
       formatAmount={formatAmount}
     />
     <div className="flex flex-col gap-5 lg:flex-row">
-      <div className="order-2 lg:order-none lg:flex-1">
+      <div className="order-2 lg:order-0 lg:flex-1">
         <UpcomingOccurrencesCard
           transaction={transaction}
           status={status}
@@ -53,7 +53,7 @@ export const RecurringDetailBody: FC<RecurringDetailBodyProps> = ({
           title={OCCURRENCES_TITLE}
         />
       </div>
-      <div className="order-1 flex flex-col gap-5 lg:order-none lg:w-[340px] lg:shrink-0 lg:gap-4">
+      <div className="order-1 flex flex-col gap-5 lg:order-0 lg:w-[340px] lg:shrink-0 lg:gap-4">
         <QuickActionsCard
           status={status}
           onPause={onPause}

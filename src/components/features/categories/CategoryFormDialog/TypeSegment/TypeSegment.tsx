@@ -16,14 +16,14 @@ export const TypeSegment: FC<TypeSegmentProps> = ({
   onChange,
   error,
 }) => (
-  <div className="flex w-full min-w-0 flex-col gap-2 sm:h-full sm:w-[13.5rem] sm:min-w-[13.5rem] sm:shrink-0">
+  <div className="flex w-full min-w-0 flex-col gap-2 sm:h-full sm:w-54 sm:min-w-54 sm:shrink-0">
     <Label className="text-xs font-semibold text-foreground">Type</Label>
     <Segment
       value={value}
       onValueChange={(v) => onChange(v as "INCOME" | "EXPENSE")}
       className="h-full w-full"
     >
-      <SegmentList className="h-full min-h-[2.75rem] w-full">
+      <SegmentList className="h-full min-h-11 w-full">
         <SegmentItem value="EXPENSE" variant="error" className="gap-1 text-xs">
           <ArrowDown className="h-3 w-3" aria-hidden />
           Expense

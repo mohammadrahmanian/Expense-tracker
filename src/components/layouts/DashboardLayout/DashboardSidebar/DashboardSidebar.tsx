@@ -34,7 +34,7 @@ const NavItem = ({
   >
     <item.icon
       className={cn(
-        "flex-shrink-0",
+        "shrink-0",
         isActive
           ? "text-gold-500"
           : "text-neutral-600 group-hover:text-neutral-900 dark:text-neutral-400 dark:group-hover:text-neutral-200",
@@ -144,7 +144,7 @@ export const DashboardSidebar: FC<DashboardSidebarProps> = ({
               )}
               title={collapsed ? "Settings" : undefined}
             >
-              <Settings className="h-[18px] w-[18px] flex-shrink-0" />
+              <Settings className="h-[18px] w-[18px] shrink-0" />
               <span
                 className={cn(
                   "whitespace-nowrap transition-all duration-300",

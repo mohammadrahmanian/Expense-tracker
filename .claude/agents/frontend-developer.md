@@ -374,27 +374,14 @@ function Card({ className, children, variant = 'default' }: CardProps) {
 
 ### Design System Tokens
 
-Modify `tailwind.config.ts` to customize the design system:
+Modify the `@theme` block of `src/index.css` to customize the design system:
 
-```typescript
-// tailwind.config.ts
-export default {
-  theme: {
-    extend: {
-      colors: {
-        border: "hsl(var(--border))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        // Add custom colors here
-      },
-      spacing: {
-        // Add custom spacing
-      },
-    },
-  },
-};
+```css
+@theme {
+  --color-border: hsl(var(--border));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+}
 ```
 
 ### Dark Mode Support

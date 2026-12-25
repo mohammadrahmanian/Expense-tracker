@@ -15,7 +15,7 @@ export const MoreOptionsSection: FC<MoreOptionsSectionProps> = ({
   return (
     <div className="space-y-4 pt-2">
       {/* Notes Field */}
-      <div className="space-y-2 pb-1">
+      <div className="[&>*+*]:mt-2 pb-1">
         <Label
           htmlFor="notes"
           className="text-overline text-neutral-500 uppercase tracking-[1.5px]"

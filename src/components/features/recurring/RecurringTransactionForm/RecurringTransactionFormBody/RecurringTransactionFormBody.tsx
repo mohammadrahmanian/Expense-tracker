@@ -37,7 +37,7 @@ export const RecurringTransactionFormBody: FC<RecurringFormBodyProps> = ({
 
   return (
     <div className="lg:flex lg:gap-6">
-      <div className="flex flex-col lg:flex-1 lg:overflow-hidden lg:rounded-[8px] lg:border lg:border-neutral-200 lg:bg-surface lg:dark:border-neutral-800 lg:dark:bg-neutral-900">
+      <div className="flex flex-col lg:flex-1 lg:overflow-hidden lg:rounded-md lg:border lg:border-neutral-200 lg:bg-surface lg:dark:border-neutral-800 lg:dark:bg-neutral-900">
         <div className="flex flex-col gap-5 lg:p-6">
           <TransactionDetailsFields
             form={form}

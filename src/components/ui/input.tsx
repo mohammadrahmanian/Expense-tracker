@@ -11,13 +11,13 @@ type InputProps = React.ComponentProps<"input"> & {
 };
 
 const BASE_CLASSES =
-  "flex w-full text-foreground placeholder:text-neutral-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground";
+  "flex w-full text-foreground placeholder:text-neutral-500 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground";
 
 const OUTLINE_CLASSES = [
   "rounded-sm border border-neutral-200 bg-white",
   "focus-visible:border-gold-500 focus-visible:ring-1 focus-visible:ring-gold-500",
   "disabled:bg-surface",
-  "aria-[invalid=true]:border-danger-500 aria-[invalid=true]:bg-danger-50",
+  "aria-invalid:border-danger-500 aria-invalid:bg-danger-50",
   "dark:bg-neutral-800 dark:border-neutral-700 dark:placeholder:text-neutral-500",
 ];
 
@@ -25,7 +25,7 @@ const FILLED_CLASSES = [
   "rounded-t-sm rounded-b-none border-0 border-b border-b-neutral-400 bg-neutral-100",
   "focus-visible:border-b-2 focus-visible:border-b-gold-500",
   "disabled:border-b-neutral-300",
-  "aria-[invalid=true]:border-b-2 aria-[invalid=true]:border-b-danger-500 aria-[invalid=true]:bg-danger-50",
+  "aria-invalid:border-b-2 aria-invalid:border-b-danger-500 aria-invalid:bg-danger-50",
   "dark:bg-neutral-800 dark:border-b-neutral-600 dark:placeholder:text-neutral-500",
 ];
 

@@ -27,7 +27,7 @@ export const BrandPanel: FC = () => {
       </div>
 
       <div className="flex flex-col gap-4">
-        <div className="h-px bg-white/[0.13]" />
+        <div className="h-px bg-white/13" />
         <div className="flex gap-6">
           {STATS.map((stat) => (
             <div key={stat.label} className="flex flex-col">

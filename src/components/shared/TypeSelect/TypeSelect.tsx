@@ -22,7 +22,7 @@ export const TypeSelect: FC<TypeSelectProps> = ({
   error,
   required,
 }) => (
-  <div className="space-y-2">
+  <div className="[&>*+*]:mt-2">
     <Label>Type{required && <span className="text-red-500"> *</span>}</Label>
     <Select
       value={value}

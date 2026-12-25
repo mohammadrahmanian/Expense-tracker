@@ -22,7 +22,7 @@ export const AmountField = React.forwardRef<HTMLInputElement, AmountFieldProps>(
     },
     ref,
   ) => (
-    <div className="space-y-2">
+    <div className="[&>*+*]:mt-2">
       <Label htmlFor={id}>
         Amount ({currencySymbol})
         {required && <span className="text-red-500"> *</span>}
