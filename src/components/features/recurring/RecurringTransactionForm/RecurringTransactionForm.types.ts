@@ -38,7 +38,7 @@ export const recurringTransactionCreateSchema = z
     if (!data.hasEndDate) return;
     if (!data.endDate) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "End date is required",
         path: ["endDate"],
       });
@@ -46,7 +46,7 @@ export const recurringTransactionCreateSchema = z
     }
     if (data.endDate <= data.startDate) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "End date must be after start date",
         path: ["endDate"],
       });
@@ -64,7 +64,7 @@ export function makeRecurringTransactionEditSchema(startDateISO: string) {
     if (!data.hasEndDate) return;
     if (!data.endDate) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "End date is required",
         path: ["endDate"],
       });
@@ -72,7 +72,7 @@ export function makeRecurringTransactionEditSchema(startDateISO: string) {
     }
     if (data.endDate <= startDate) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "End date must be after start date",
         path: ["endDate"],
       });

@@ -225,7 +225,7 @@ z.number().positive("Must be positive");
 
 ```typescript
 z.enum(["INCOME", "EXPENSE"], {
-  required_error: "Please select a type",
+  error: "Please select a type",
 });
 ```
 
@@ -233,14 +233,14 @@ z.enum(["INCOME", "EXPENSE"], {
 
 ```typescript
 z.date({
-  required_error: "Date is required",
+  error: "Date is required",
 });
 ```
 
 ### Email
 
 ```typescript
-z.string().email("Invalid email address");
+z.email("Invalid email address");
 ```
 
 ### Password
