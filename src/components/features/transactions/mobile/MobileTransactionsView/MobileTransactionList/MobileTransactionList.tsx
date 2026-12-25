@@ -13,7 +13,7 @@ type MobileTransactionListProps = {
   categories: Category[] | undefined;
   isLoading: boolean;
   isFetchingNextPage: boolean;
-  sentinelRef: RefObject<HTMLDivElement>;
+  sentinelRef: RefObject<HTMLDivElement | null>;
   formatAmount: (amount: number) => string;
   onEdit: (transaction: Transaction) => void;
   onDelete: (id: string) => void;
