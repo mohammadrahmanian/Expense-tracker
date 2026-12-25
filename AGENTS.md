@@ -19,7 +19,7 @@ When a prompt asks to add a feature, fix a bug, or add tests:
 9. Make sure to clean up the unused imports, variables, and code
 10. Always verify the code with the lint command when the task is done: `npm run lint`. Fix all errors and warnings in the files you changed
 
-**Tech Stack:** React 18, TypeScript, Vite, TanStack Query, Tailwind CSS, shadcn/ui
+**Tech Stack:** React 19, TypeScript, Vite, TanStack Query, Tailwind CSS, shadcn/ui
 
 ---
 

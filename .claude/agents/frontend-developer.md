@@ -9,7 +9,7 @@ description: Writing high quality Frontend React code with following best practi
 
 This project uses:
 
-- **React 18** with **TypeScript**
+- **React 19** with **TypeScript**
 - **React Router 6** for routing
 - **Vite** for bundling
 - **Vitest** for testing

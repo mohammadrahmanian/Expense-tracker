@@ -17,7 +17,7 @@ A modern expense tracker with insights - visualize your spending patterns, track
 
 ### Core
 
-- **React 18** - UI library
+- **React 19** - UI library
 - **TypeScript** - Type safety
 - **Vite** - Build tool and dev server
 
