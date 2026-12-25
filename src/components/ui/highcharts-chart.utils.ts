@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import Highcharts from "highcharts";
+import type Highcharts from "highcharts";
 
 function mergeAxisDefaults<
   T extends Highcharts.XAxisOptions | Highcharts.YAxisOptions,
@@ -75,6 +75,7 @@ export function useHighchartsOptions({
 
     return {
       ...options,
+      palette: { colorScheme: "inherit", ...options.palette },
       chart: {
         ...options.chart,
         backgroundColor: "transparent",

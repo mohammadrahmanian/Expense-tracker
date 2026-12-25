@@ -268,6 +268,16 @@ map(items, fn);
 
 ---
 
+## Highcharts
+
+All charts use the wrapper `src/components/ui/highcharts-chart.tsx`. Keep these settings:
+
+- `palette.colorScheme: "inherit"` in `highcharts-chart.utils.ts`. Without it, the default chart colors follow the operating system and not the app. On a dark system, the legend text becomes white on the light page.
+- `optimizeDeps.exclude` in `vite.config.ts`. Without it, the dev server crashes.
+- `chunkFileNames` and `globIgnores` in `vite.config.ts`. `@highcharts/react` makes more than 100 files for chart types that the app does not use. These settings keep the files out of the service worker cache. The browser gets such a file only if a chart needs it.
+
+---
+
 ## Quick Checklist
 
 Before committing performance-related code:
