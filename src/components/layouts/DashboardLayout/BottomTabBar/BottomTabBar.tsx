@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { Icon } from "@iconify/react";
 import { House, Plus } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router";
 
 import { QuickExpenseModal } from "@/components/features/transactions/QuickExpenseModal";
 import { cn } from "@/lib/utils";

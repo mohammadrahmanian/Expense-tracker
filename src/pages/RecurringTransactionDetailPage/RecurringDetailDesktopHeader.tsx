@@ -1,7 +1,7 @@
 import { type FC } from "react";
 
 import { Ellipsis, Pause, Pencil, Play, Trash2 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 import {
   Breadcrumb,

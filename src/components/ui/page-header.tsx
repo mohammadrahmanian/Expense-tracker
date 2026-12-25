@@ -1,7 +1,7 @@
 import { type FC, type ReactNode } from "react";
 
 import { ChevronLeft } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 import { cn } from "@/lib/utils";
 

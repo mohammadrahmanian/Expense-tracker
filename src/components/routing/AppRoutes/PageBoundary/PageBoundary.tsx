@@ -1,6 +1,6 @@
 import { type FC, type ReactNode } from "react";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import { PageErrorBoundary } from "@/components/errors/ErrorBoundary";
 

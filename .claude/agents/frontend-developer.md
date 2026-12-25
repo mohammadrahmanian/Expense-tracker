@@ -290,7 +290,7 @@ Place all page components in `app/pages/`:
 
 ```typescript
 // app/pages/UserDetail.tsx
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { UserProfile } from '@/components/features/UserProfile';
 
 export default function UserDetailPage() {
@@ -309,7 +309,7 @@ export default function UserDetailPage() {
 Add routes in `app/App.tsx`:
 
 ```typescript
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router";
 import Index from '@/pages/Index';
 import UserList from '@/pages/UserList';
 import UserDetail from '@/pages/UserDetail';
@@ -329,7 +329,7 @@ import NotFound from '@/pages/NotFound';
 - **Desktop**: Side menu navigation
 - **Mobile**: Bottom sheet navigation
 
-Both should use `<Link>` from `react-router-dom`:
+Both should use `<Link>` from `react-router`:
 
 ## Styling System
 
@@ -758,7 +758,7 @@ export const TodoItem = React.memo(({ todo, onToggle }: TodoItemProps) => {
 Implement in `app/root.tsx`:
 
 ```typescript
-import { useRouteError, isRouteErrorResponse } from 'react-router-dom';
+import { useRouteError, isRouteErrorResponse } from 'react-router';
 
 export function ErrorBoundary() {
   const error = useRouteError();
@@ -1039,7 +1039,7 @@ function UserProfile() {
 ```typescript
 // 1. React and routing
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 
 // 2. UI components
 import { Button } from "@/components/ui/button";

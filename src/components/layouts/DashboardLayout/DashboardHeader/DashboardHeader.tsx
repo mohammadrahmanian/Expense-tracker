@@ -2,7 +2,7 @@ import { type FC } from "react";
 
 import { format } from "date-fns";
 import { Bell } from "lucide-react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 
 import { PageHeader } from "@/components/ui/page-header";
 import { useAuth } from "@/contexts/AuthContext";
