@@ -149,7 +149,22 @@ describe("isValidAmount", () => {
 
 Use the real hook, the real service and the real TanStack Query client. Do not mock `@/services/api`. Replace only the backend, with a local HTTP server.
 
-See `src/services/api-client.test.tsx` for a complete example.
+`src/services/api-client.test.tsx` shows the server and tests of services. Its server always returns `{}`. For a hook, make the server return the necessary data, and render the hook with a query client:
+
+```typescript
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { retry: false } },
+});
+const wrapper = ({ children }: { children: ReactNode }) => (
+  <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+);
+
+const { result } = renderHook(() => useCategories(), { wrapper });
+
+await waitFor(() =>
+  expect(result.current.data).toEqual([{ id: "c1", name: "Food" }]),
+);
+```
 
 ---
 

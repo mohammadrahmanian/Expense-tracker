@@ -222,6 +222,7 @@ setIsSubmitting(true);
 
 // ✅ Correct
 const preventDoubleSubmission = () => setIsSubmitting(true);
+preventDoubleSubmission();
 ```
 
 The labels in the examples of these documents are not a pattern for the code. See "Comments" in `AGENTS.md` for the full rule.

@@ -37,7 +37,9 @@ A test must examine what the code does for its user. A test must not examine how
 
 `src/services/api-client.test.tsx` shows the local HTTP server and the Sentry transport. If a second test file needs the server, move the server to `src/test/` and use it in the two files.
 
-If you must mock our own code, tell the user the reason in the final message. Do not write a comment in the test. "The mock is easier" is not a sufficient reason.
+Do not mock our own code. If a test is not possible without such a mock, stop and tell the user the reason.
+
+Do not make a false version of our own page and then claim that the user sees the page. Render the real page, or claim only what the test proves, for example the new URL.
 
 ## What to examine
 
@@ -62,11 +64,11 @@ apiClient.defaults.adapter = rejectWith401;
 await apiClient.get("/transactions").catch(() => {});
 expect(navigate).toHaveBeenCalledWith("/login");
 
-// ✅ Behavior: the server rejects the session, and the user sees the login page
+// ✅ Behavior: the server rejects the session, and the app goes to /login
 backend.state.status = 401;
-openAppAt("/dashboard");
+openRouterAt("/dashboard");
 await expect(transactionsService.getAll()).rejects.toThrow();
-expect(await screen.findByText("Login page")).toBeInTheDocument();
+await waitFor(() => expect(window.location.pathname).toBe("/login"));
 ```
 
 ## Test names
@@ -74,7 +76,7 @@ expect(await screen.findByText("Login page")).toBeInTheDocument();
 Write the situation and the result. Do not write the name of a function.
 
 - ❌ `calls removeItem and navigate on 401`
-- ✅ `sends the user to the login page when the session is expired`
+- ✅ `goes to /login and removes the saved user when the session is expired`
 
 A test of a pure function can use the function name in `describe`. The `it` text must give the behavior.
 

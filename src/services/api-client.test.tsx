@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import * as Sentry from "@sentry/react";
-import { render, screen } from "@testing-library/react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { render, waitFor } from "@testing-library/react";
+import { BrowserRouter } from "react-router-dom";
 import {
   afterAll,
   afterEach,
@@ -53,15 +53,11 @@ afterAll(() => {
   vi.unstubAllEnvs();
 });
 
-const openAppAt = (path: string) => {
+const openRouterAt = (path: string) => {
   window.history.replaceState(null, "", path);
   render(
     <BrowserRouter>
       <NavigationSetup />
-      <Routes>
-        <Route path="/login" element={<h1>Login page</h1>} />
-        <Route path="*" element={<h1>Other page</h1>} />
-      </Routes>
     </BrowserRouter>,
   );
 };
@@ -76,13 +72,13 @@ describe("when the API rejects a request", () => {
     window.history.replaceState(null, "", "/");
   });
 
-  it("sends the user to the login page when the session is expired", async () => {
+  it("goes to /login and removes the saved user when the session is expired", async () => {
     backend.state.status = 401;
-    openAppAt("/dashboard");
+    openRouterAt("/dashboard");
 
     await expect(transactionsService.getAll()).rejects.toThrow();
 
-    expect(await screen.findByText("Login page")).toBeInTheDocument();
+    await waitFor(() => expect(window.location.pathname).toBe("/login"));
     expect(localStorage.getItem("user")).toBeNull();
   });
 
@@ -90,22 +86,21 @@ describe("when the API rejects a request", () => {
     "stays on %s when the user is not logged in",
     async (path) => {
       backend.state.status = 401;
-      openAppAt(path);
+      openRouterAt(path);
 
       await expect(authService.getCurrentUser()).rejects.toThrow();
 
-      expect(screen.getByText("Other page")).toBeInTheDocument();
       expect(window.location.pathname).toBe(path);
     },
   );
 
-  it("keeps the user logged in when the server has an error", async () => {
+  it("stays on the page and keeps the saved user when the server has an error", async () => {
     backend.state.status = 500;
-    openAppAt("/dashboard");
+    openRouterAt("/dashboard");
 
     await expect(transactionsService.getAll()).rejects.toThrow();
 
-    expect(screen.getByText("Other page")).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/dashboard");
     expect(localStorage.getItem("user")).toBe("{}");
   });
 });
