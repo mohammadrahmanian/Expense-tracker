@@ -20,7 +20,7 @@ export const transactionSchema = z
     type: z.enum(["INCOME", "EXPENSE"]),
     categoryId: z.string().min(1, "Category is required"),
     date: z.date(),
-    isRecurring: z.boolean().default(false),
+    isRecurring: z.boolean(),
     recurrenceFrequency: z
       .enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"])
       .optional(),
