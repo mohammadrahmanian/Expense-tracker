@@ -1,5 +1,13 @@
 import * as Sentry from "@sentry/react";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import { screen, userEvent, waitFor } from "@/test/test-utils";
 
@@ -30,12 +38,17 @@ const server = await vi.hoisted(async () => {
   return { responses, received, close };
 });
 
+let closeApp = () => {};
+
 const openAppWithSentryLogsAt = async (path: string) => {
   window.history.replaceState(null, "", path);
   document.body.innerHTML = '<div id="root"></div>';
   vi.resetModules();
-  await import("./main");
-  Sentry.init({ ...Sentry.getClient()!.getOptions(), enableLogs: true });
+  const { root } = await import("./main");
+  closeApp = () => root.unmount();
+  const appOptions = { ...Sentry.getClient()!.getOptions() };
+  await Sentry.close();
+  Sentry.init({ ...appOptions, enableLogs: true });
 };
 
 const logIn = async () => {
@@ -60,6 +73,11 @@ describe("data that Sentry receives", () => {
     server.received.byApi = "";
     server.received.bySentry = "";
     server.responses["/api/users/me"] = { status: 401 };
+  });
+
+  afterEach(async () => {
+    closeApp();
+    await Sentry.close();
   });
 
   afterAll(() => {

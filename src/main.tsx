@@ -16,4 +16,6 @@ Sentry.init({
   beforeSend: removeOAuthRequestId,
 });
 
-createRoot(document.getElementById("root")!).render(<App />);
+export const root = createRoot(document.getElementById("root")!);
+
+root.render(<App />);
