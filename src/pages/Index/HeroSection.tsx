@@ -2,7 +2,7 @@ import { type FC } from "react";
 
 import { motion } from "framer-motion";
 import { Hexagon } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 import { Button } from "@/components/ui/button";
 

@@ -5,7 +5,7 @@ import {
   useLocation,
   useNavigate,
   useSearchParams,
-} from "react-router-dom";
+} from "react-router";
 
 import { OAuthConsentContent } from "@/components/features/oauth/OAuthConsentContent";
 import { AuthLayout } from "@/components/layouts/AuthLayout";

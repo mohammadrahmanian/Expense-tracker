@@ -1,6 +1,6 @@
 import { type FC } from "react";
 
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router";
 
 import { ProtectedRoute } from "@/components/routing/ProtectedRoute";
 

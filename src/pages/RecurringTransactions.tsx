@@ -1,6 +1,6 @@
 import { type FC, useMemo, useState } from "react";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import { DeleteRecurringDialog } from "@/components/features/recurring/DeleteRecurringDialog";
 import { MobileRecurringTransactionsView } from "@/components/features/recurring/mobile/MobileRecurringTransactionsView";

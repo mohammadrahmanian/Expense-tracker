@@ -1,6 +1,6 @@
 import { type FC, useEffect } from "react";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import { setNavigationCallback } from "@/services/api";
 

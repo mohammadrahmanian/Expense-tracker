@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter } from "react-router";
 
 import ErrorBoundary from "@/components/errors/ErrorBoundary";
 import { AppRoutes, NavigationSetup } from "@/components/routing/AppRoutes";

@@ -1,7 +1,7 @@
 import { type FC } from "react";
 
 import type { LucideIcon } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 import { CategoryIconWrap } from "@/components/shared/CategoryIconWrap";
 import { TableCell } from "@/components/ui/table";

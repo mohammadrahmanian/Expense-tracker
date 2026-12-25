@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 
 import { DeleteRecurringDialog } from "@/components/features/recurring/DeleteRecurringDialog";
 import { ToggleRecurringDialog } from "@/components/features/recurring/ToggleRecurringDialog";

@@ -1,6 +1,6 @@
 import { type FC } from "react";
 
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 import { RecurringActionsMenu } from "@/components/features/recurring/RecurringActionsMenu";
 import { RecurringFrequencyPill } from "@/components/features/recurring/RecurringFrequencyPill";
