@@ -24,6 +24,7 @@ const apiClient: AxiosInstance = axios.create({
   },
   timeout: 10000, // 10 seconds timeout
   withCredentials: true, // Enable sending/receiving cookies in cross-origin requests
+  redact: ["data"],
 });
 
 // Response interceptor for error handling

@@ -1,0 +1,158 @@
+/// <reference types="node" />
+import * as Sentry from "@sentry/react";
+import { render, waitFor } from "@testing-library/react";
+import { BrowserRouter } from "react-router-dom";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+
+import { NavigationSetup } from "@/components/routing/AppRoutes/NavigationSetup";
+
+import { authService } from "./auth.service";
+import { oauthService } from "./oauth.service";
+import { transactionsService } from "./transactions.service";
+
+const backend = await vi.hoisted(async () => {
+  const { createServer } = await import("node:http");
+  const state = { status: 200, receivedBody: "" };
+
+  const server = createServer((request, response) => {
+    let body = "";
+    request.on("data", (chunk) => (body += chunk));
+    request.on("end", () => {
+      if (request.method !== "OPTIONS") state.receivedBody = body;
+      response.writeHead(request.method === "OPTIONS" ? 204 : state.status, {
+        "Access-Control-Allow-Origin": request.headers.origin,
+        "Access-Control-Allow-Credentials": "true",
+        "Access-Control-Allow-Headers": "content-type",
+        "Content-Type": "application/json",
+      });
+      response.end(request.method === "OPTIONS" ? undefined : "{}");
+    });
+  });
+  await new Promise<void>((resolve) =>
+    server.listen(0, "127.0.0.1", () => resolve()),
+  );
+
+  const address = server.address();
+  const port = typeof address === "object" ? address?.port : undefined;
+  vi.stubEnv("VITE_API_BASE_URL", `http://127.0.0.1:${port}/api`);
+
+  return { state, close: () => server.close() };
+});
+
+afterAll(() => {
+  backend.close();
+  vi.unstubAllEnvs();
+});
+
+const openRouterAt = (path: string) => {
+  window.history.replaceState(null, "", path);
+  render(
+    <BrowserRouter>
+      <NavigationSetup />
+    </BrowserRouter>,
+  );
+};
+
+describe("when the API rejects a request", () => {
+  beforeEach(() => {
+    localStorage.setItem("user", "{}");
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("goes to /login and removes the saved user when the session is expired", async () => {
+    backend.state.status = 401;
+    openRouterAt("/dashboard");
+
+    await expect(transactionsService.getAll()).rejects.toThrow();
+
+    await waitFor(() => expect(window.location.pathname).toBe("/login"));
+    expect(localStorage.getItem("user")).toBeNull();
+  });
+
+  it.each(["/", "/register", "/oauth/consent"])(
+    "stays on %s when the user is not logged in",
+    async (path) => {
+      backend.state.status = 401;
+      openRouterAt(path);
+
+      await expect(authService.getCurrentUser()).rejects.toThrow();
+
+      expect(window.location.pathname).toBe(path);
+    },
+  );
+
+  it("stays on the page and keeps the saved user when the server has an error", async () => {
+    backend.state.status = 500;
+    openRouterAt("/dashboard");
+
+    await expect(transactionsService.getAll()).rejects.toThrow();
+
+    expect(window.location.pathname).toBe("/dashboard");
+    expect(localStorage.getItem("user")).toBe("{}");
+  });
+});
+
+describe("data sent to Sentry when a request fails", () => {
+  const sentToSentry: string[] = [];
+
+  beforeAll(() => {
+    Sentry.init({
+      dsn: "https://key@sentry.example.com/1",
+      enableLogs: true,
+      transport: (options) =>
+        Sentry.createTransport(options, async ({ body }) => {
+          sentToSentry.push(
+            typeof body === "string" ? body : new TextDecoder().decode(body),
+          );
+          return {};
+        }),
+    });
+  });
+
+  beforeEach(() => {
+    sentToSentry.length = 0;
+  });
+
+  afterAll(async () => {
+    await Sentry.close();
+  });
+
+  it("does not contain the password of a failed login", async () => {
+    backend.state.status = 401;
+
+    await expect(
+      authService.login("a@example.com", "test-password"),
+    ).rejects.toThrow();
+    await Sentry.flush();
+
+    expect(backend.state.receivedBody).toContain("test-password");
+    expect(sentToSentry.join()).toContain("AUTH:login");
+    expect(sentToSentry.join()).not.toContain("test-password");
+  });
+
+  it("does not contain the request ID of a failed OAuth decision", async () => {
+    backend.state.status = 400;
+
+    await expect(
+      oauthService.submitDecision("secret-request-id", true),
+    ).rejects.toThrow();
+    await Sentry.flush();
+
+    expect(backend.state.receivedBody).toContain("secret-request-id");
+    expect(sentToSentry.join()).toContain("OAUTH:submit oauth decision");
+    expect(sentToSentry.join()).not.toContain("secret-request-id");
+  });
+});
