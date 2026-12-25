@@ -1,18 +1,21 @@
 import axios from "axios";
 
+const BROWSER_REWRITTEN_CHARACTERS = /[\\\t\n\r]/;
+
 /**
  * Validate a `returnTo` path before navigating to it after login.
  *
  * Guards against open-redirect: only same-origin, single-segment-rooted paths
  * are allowed. Rejects protocol-relative (`//evil.com`), absolute URLs
- * (`http://…`), and anything not starting with a single `/`.
+ * (`http://…`), and anything not starting with a single `/`. Also rejects
+ * backslashes, which browsers change to slashes, and tab and newline
+ * characters, which browsers remove (`/<tab>/evil.com` becomes `//evil.com`).
  */
 export const isSafeReturnTo = (value: string | null | undefined): boolean => {
   if (!value) return false;
   // Must start with exactly one leading slash (rules out "//host" and "http://").
   if (!value.startsWith("/") || value.startsWith("//")) return false;
-  // Backslashes are normalized to slashes by some browsers — reject them too.
-  if (value.includes("\\")) return false;
+  if (BROWSER_REWRITTEN_CHARACTERS.test(value)) return false;
   return true;
 };
 
