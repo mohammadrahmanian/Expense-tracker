@@ -28,7 +28,7 @@ const oauthClient: AxiosInstance = axios.create({
   },
   timeout: 10000,
   withCredentials: true, // send the SameSite=Lax session cookie
-  redact: ["data"],
+  redact: ["data", "request_id"],
 });
 
 export { oauthClient };

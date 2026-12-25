@@ -2,6 +2,8 @@ import { createRoot } from "react-dom/client";
 
 import * as Sentry from "@sentry/react";
 
+import { removeOAuthRequestId } from "@/lib/sentry-privacy";
+
 import App from "./App.tsx";
 
 import "./index.css";
@@ -11,6 +13,9 @@ Sentry.init({
   // Setting this option to true will send default PII data to Sentry.
   // For example, automatic IP address collection on events
   sendDefaultPii: true,
+  beforeSend: removeOAuthRequestId,
 });
 
-createRoot(document.getElementById("root")!).render(<App />);
+export const root = createRoot(document.getElementById("root")!);
+
+root.render(<App />);

@@ -251,7 +251,7 @@ it('shows loading then data', async () => {
 
 ### Mocking
 
-Replace only what is outside our code: the backend, the Sentry transport, the time, and browser functions that jsdom does not have. A `vi.fn()` for a callback prop is correct, because the prop is part of the public contract.
+Replace only what is outside our code: the backend, the Sentry server, the time, and browser functions that jsdom does not have. A `vi.fn()` for a callback prop is correct, because the prop is part of the public contract.
 
 Do not use `vi.mock` for our own services, hooks, contexts or components.
 
