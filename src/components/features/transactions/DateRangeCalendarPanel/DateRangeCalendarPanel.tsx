@@ -5,7 +5,10 @@ import type { DateRange } from "react-day-picker";
 import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 
-import { formatDateLabel } from "./DateRangeCalendarPanel.utils";
+import {
+  formatDateLabel,
+  requireSecondClick,
+} from "./DateRangeCalendarPanel.utils";
 import { DateRangeFooter } from "./DateRangeFooter";
 
 type CalendarModeProps =
@@ -33,9 +36,9 @@ type DateRangeCalendarPanelProps = CalendarModeProps &
   FooterProps & { className?: string; size?: "default" | "comfortable" };
 
 const COMFORTABLE_CLASS_NAMES = {
-  head_cell: "w-11",
-  cell: "h-11 w-11 text-base",
+  weekday: "w-11",
   day: "h-11 w-11 text-base",
+  day_button: "h-11 w-11 text-base",
 };
 
 export const DateRangeCalendarPanel: FC<DateRangeCalendarPanelProps> = (
@@ -66,7 +69,11 @@ export const DateRangeCalendarPanel: FC<DateRangeCalendarPanelProps> = (
             mode="range"
             selected={props.selectedRange}
             defaultMonth={rangeStart}
-            onSelect={props.onRangeChange}
+            onSelect={(range) =>
+              props.onRangeChange(
+                requireSecondClick(props.selectedRange, range),
+              )
+            }
             classNames={calendarClassNames}
           />
         )}

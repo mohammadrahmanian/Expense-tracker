@@ -4,9 +4,15 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DayPicker } from "react-day-picker";
 
 import { buttonVariants } from "@/components/ui/button";
+import { CalendarDay, CalendarDayButton } from "@/components/ui/calendar-day";
 import { cn } from "@/lib/utils";
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>;
+
+const NAV_BUTTON_CLASS_NAME = cn(
+  buttonVariants({ variant: "outline" }),
+  "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+);
 
 function Calendar({
   className,
@@ -21,72 +27,38 @@ function Calendar({
       classNames={{
         ...classNames,
         months: cn(
-          "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
+          "relative flex flex-col gap-4 sm:flex-row",
           classNames?.months,
         ),
         month: cn("space-y-4", classNames?.month),
-        caption: cn(
-          "flex justify-center pt-1 relative items-center",
-          classNames?.caption,
+        month_caption: cn(
+          "flex items-center justify-center pt-1",
+          classNames?.month_caption,
         ),
         caption_label: cn("text-sm font-medium", classNames?.caption_label),
-        nav: cn("space-x-1 flex items-center", classNames?.nav),
-        nav_button: cn(
-          buttonVariants({ variant: "outline" }),
-          "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100",
-          classNames?.nav_button,
+        nav: cn(
+          "absolute inset-x-1 top-0 flex items-center justify-between",
+          classNames?.nav,
         ),
-        nav_button_previous: cn(
-          "absolute left-1",
-          classNames?.nav_button_previous,
+        button_previous: cn(NAV_BUTTON_CLASS_NAME, classNames?.button_previous),
+        button_next: cn(NAV_BUTTON_CLASS_NAME, classNames?.button_next),
+        month_grid: cn("w-full border-collapse", classNames?.month_grid),
+        weekdays: cn("flex", classNames?.weekdays),
+        weekday: cn(
+          "w-9 rounded-md text-[0.8rem] font-normal text-muted-foreground",
+          classNames?.weekday,
         ),
-        nav_button_next: cn("absolute right-1", classNames?.nav_button_next),
-        table: cn("w-full border-collapse space-y-1", classNames?.table),
-        head_row: cn("flex", classNames?.head_row),
-        head_cell: cn(
-          "text-muted-foreground rounded-md w-9 font-normal text-[0.8rem]",
-          classNames?.head_cell,
-        ),
-        row: cn("flex w-full mt-2", classNames?.row),
-        cell: cn(
-          "h-9 w-9 text-center text-sm p-0 relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:bg-gold-100/50 [&:has([aria-selected])]:bg-gold-100 first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20 dark:[&:has([aria-selected])]:bg-gold-900/40 dark:[&:has([aria-selected].day-outside)]:bg-gold-900/20",
-          classNames?.cell,
-        ),
-        day: cn(
-          buttonVariants({ variant: "ghost" }),
-          "h-9 w-9 p-0 font-normal aria-selected:opacity-100",
-          classNames?.day,
-        ),
-        day_range_end: cn("day-range-end", classNames?.day_range_end),
-        day_selected: cn(
-          "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white",
-          classNames?.day_selected,
-        ),
-        day_today: cn(
-          "bg-accent text-accent-foreground",
-          classNames?.day_today,
-        ),
-        day_outside: cn(
-          "day-outside text-muted-foreground opacity-50 aria-selected:bg-accent/50 aria-selected:text-muted-foreground aria-selected:opacity-30",
-          classNames?.day_outside,
-        ),
-        day_disabled: cn(
-          "text-muted-foreground opacity-50",
-          classNames?.day_disabled,
-        ),
-        day_range_middle: cn(
-          "aria-selected:bg-gold-100 aria-selected:text-gold-800 dark:aria-selected:bg-gold-900/40 dark:aria-selected:text-gold-200",
-          classNames?.day_range_middle,
-        ),
-        day_hidden: cn("invisible", classNames?.day_hidden),
+        week: cn("mt-2 flex w-full", classNames?.week),
+        day: cn("h-9 w-9 text-sm", classNames?.day),
+        day_button: cn("h-9 w-9", classNames?.day_button),
       }}
       components={{
-        IconLeft: ({ className, ...props }) => (
-          <ChevronLeft {...props} className={cn("h-4 w-4", className)} />
-        ),
-        IconRight: ({ className, ...props }) => (
-          <ChevronRight {...props} className={cn("h-4 w-4", className)} />
-        ),
+        Chevron: ({ orientation, className }) => {
+          const Icon = orientation === "right" ? ChevronRight : ChevronLeft;
+          return <Icon className={cn("h-4 w-4", className)} />;
+        },
+        Day: CalendarDay,
+        DayButton: CalendarDayButton,
       }}
       {...props}
     />

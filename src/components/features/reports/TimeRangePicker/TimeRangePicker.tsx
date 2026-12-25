@@ -70,7 +70,7 @@ export const TimeRangePicker: FC<TimeRangePickerProps> = ({
               mode="single"
               selected={customStartDate}
               onSelect={onCustomStartDateChange}
-              initialFocus
+              autoFocus
             />
           </PopoverContent>
         </Popover>
@@ -95,7 +95,7 @@ export const TimeRangePicker: FC<TimeRangePickerProps> = ({
               mode="single"
               selected={customEndDate}
               onSelect={onCustomEndDateChange}
-              initialFocus
+              autoFocus
             />
           </PopoverContent>
         </Popover>
