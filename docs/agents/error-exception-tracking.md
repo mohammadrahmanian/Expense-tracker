@@ -116,3 +116,14 @@ logger.fatal("Database connection pool exhausted", {
   activeConnections: 100,
 });
 ```
+
+# Private Data
+
+The OAuth `request_id` is a secret for a short time. It must not go to Sentry.
+
+- `removeOAuthRequestId` in `src/lib/sentry-privacy.ts` removes it from error reports. `src/main.tsx` gives this function to `Sentry.init` as `beforeSend`.
+- The `redact` option in `src/services/oauth-client.ts` removes it from axios errors in the logs.
+
+If you add a different secret to a URL, also remove it in `src/lib/sentry-privacy.ts`.
+
+`beforeSend` applies only to error reports. If you turn on tracing or session replay, or write URLs to the logs, add the same protection there.

@@ -1,4 +1,3 @@
-/// <reference types="node" />
 import * as Sentry from "@sentry/react";
 import { render, waitFor } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
@@ -20,32 +19,17 @@ import { oauthService } from "./oauth.service";
 import { transactionsService } from "./transactions.service";
 
 const backend = await vi.hoisted(async () => {
-  const { createServer } = await import("node:http");
-  const state = { status: 200, receivedBody: "" };
+  const { startHttpServer } = await import("@/test/http-server");
+  const state = { status: 200, receivedUrl: "", receivedBody: "" };
 
-  const server = createServer((request, response) => {
-    let body = "";
-    request.on("data", (chunk) => (body += chunk));
-    request.on("end", () => {
-      if (request.method !== "OPTIONS") state.receivedBody = body;
-      response.writeHead(request.method === "OPTIONS" ? 204 : state.status, {
-        "Access-Control-Allow-Origin": request.headers.origin,
-        "Access-Control-Allow-Credentials": "true",
-        "Access-Control-Allow-Headers": "content-type",
-        "Content-Type": "application/json",
-      });
-      response.end(request.method === "OPTIONS" ? undefined : "{}");
-    });
+  const { host, close } = await startHttpServer(({ url, body }) => {
+    state.receivedUrl = url;
+    state.receivedBody = body;
+    return { status: state.status };
   });
-  await new Promise<void>((resolve) =>
-    server.listen(0, "127.0.0.1", () => resolve()),
-  );
+  vi.stubEnv("VITE_API_BASE_URL", `http://${host}/api`);
 
-  const address = server.address();
-  const port = typeof address === "object" ? address?.port : undefined;
-  vi.stubEnv("VITE_API_BASE_URL", `http://127.0.0.1:${port}/api`);
-
-  return { state, close: () => server.close() };
+  return { state, close };
 });
 
 afterAll(() => {
@@ -153,6 +137,19 @@ describe("data sent to Sentry when a request fails", () => {
 
     expect(backend.state.receivedBody).toContain("secret-request-id");
     expect(sentToSentry.join()).toContain("OAUTH:submit oauth decision");
+    expect(sentToSentry.join()).not.toContain("secret-request-id");
+  });
+
+  it("does not contain the request ID of a failed OAuth consent lookup in the logs", async () => {
+    backend.state.status = 400;
+
+    await expect(
+      oauthService.getConsentInfo("secret-request-id"),
+    ).rejects.toThrow();
+    await Sentry.flush();
+
+    expect(backend.state.receivedUrl).toContain("secret-request-id");
+    expect(sentToSentry.join()).toContain("OAUTH:fetch oauth consent info");
     expect(sentToSentry.join()).not.toContain("secret-request-id");
   });
 });

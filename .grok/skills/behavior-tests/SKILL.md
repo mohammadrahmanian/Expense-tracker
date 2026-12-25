@@ -35,7 +35,7 @@ A test must examine what the code does for its user. A test must not examine how
 | Time                                                                  | Use `vi.useFakeTimers()` and `vi.setSystemTime()`                     |
 | Browser functions that jsdom does not have                            | Add a small stub. Use `src/test/setup.ts` if many tests need the stub |
 
-`src/services/api-client.test.tsx` shows the local HTTP server and the Sentry transport. If a second test file needs the server, move the server to `src/test/` and use it in the two files.
+Use `startHttpServer` from `src/test/http-server.ts` for the local HTTP server. `src/services/api-client.test.tsx` shows how to use it, and shows the Sentry transport. `src/main.test.tsx` shows a test of the full app.
 
 Do not mock our own code. If a test is not possible without such a mock, stop and tell the user the reason.
 
