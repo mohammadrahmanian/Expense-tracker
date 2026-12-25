@@ -27,6 +27,19 @@ describe("isSafeReturnTo", () => {
     expect(isSafeReturnTo("/\\evil.com")).toBe(false);
     expect(isSafeReturnTo("relative/path")).toBe(false);
   });
+
+  it.each([
+    ["a tab", "/\t/evil.com"],
+    ["a line feed", "/\n/evil.com"],
+    ["a carriage return", "/\r/evil.com"],
+    ["a tab later in the path", "/dashboard\t"],
+  ])("rejects a path that contains %s", (_, path) => {
+    expect(isSafeReturnTo(path)).toBe(false);
+  });
+
+  it("accepts a path with an encoded tab, which stays on the same site", () => {
+    expect(isSafeReturnTo("/%09/evil.com")).toBe(true);
+  });
 });
 
 describe("buildLoginRedirect", () => {
