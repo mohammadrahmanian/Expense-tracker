@@ -125,19 +125,29 @@ describe("data that Sentry receives", () => {
     expect(server.received.bySentry).not.toContain(REQUEST_ID);
   }, 20000);
 
-  it("contains the consent page but not the request ID when the OAuth request does not load", async () => {
-    server.responses["/api/users/me"] = LOGGED_IN;
-    server.responses["/oauth/authorize/info"] = { status: 500 };
-    await openAppWithSentryLogsAt(CONSENT_LINK);
+  it.each([
+    ["", CONSENT_LINK],
+    [
+      " from a link with an encoded name",
+      CONSENT_LINK.replace("request_id", "%72equest_id"),
+    ],
+  ])(
+    "contains the consent page but not the request ID when the OAuth request%s does not load",
+    async (_, link) => {
+      server.responses["/api/users/me"] = LOGGED_IN;
+      server.responses["/oauth/authorize/info"] = { status: 500 };
+      await openAppWithSentryLogsAt(link);
 
-    await sentryReceives(
-      '"exception"',
-      "[OAUTH:fetch oauth consent info]",
-      "/oauth/consent?",
-      "source=app",
-    );
+      await sentryReceives(
+        '"exception"',
+        "[OAUTH:fetch oauth consent info]",
+        "/oauth/consent?",
+        "source=app",
+      );
 
-    expect(server.received.byApi).toContain(`request_id=${REQUEST_ID}`);
-    expect(server.received.bySentry).not.toContain(REQUEST_ID);
-  }, 20000);
+      expect(server.received.byApi).toContain(`request_id=${REQUEST_ID}`);
+      expect(server.received.bySentry).not.toContain(REQUEST_ID);
+    },
+    20000,
+  );
 });
