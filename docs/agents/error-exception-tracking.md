@@ -65,7 +65,7 @@ async function fetchUserData(userId) {
 # Logs
 
 Where logs are used, ensure Sentry is imported using `import * as Sentry from "@sentry/react"`
-Enable logging in Sentry using `Sentry.init({ enableLogs: true })`
+Sentry sends each `Sentry.logger` call as a log. In this app, `beforeSendLog: () => null` in `src/main.tsx` stops all logs. To send logs, change this function, and read "Private Data" below first
 Reference the logger using `const { logger } = Sentry`
 Sentry offers a consoleLoggingIntegration that can be used to log specific console error types automatically without instrumenting the individual logger calls
 
@@ -78,8 +78,6 @@ import * as Sentry from "@sentry/react";
 
 Sentry.init({
   dsn: env.SENTRY_DSN,
-
-  enableLogs: true,
 });
 ```
 
@@ -126,4 +124,6 @@ The OAuth `request_id` is a secret for a short time. It must not go to Sentry.
 
 If you add a different secret to a URL, also remove it in `src/lib/sentry-privacy.ts`.
 
-`beforeSend` applies only to error reports. If you turn on tracing or session replay, or write URLs to the logs, add the same protection there.
+`beforeSend` applies only to error reports. If you turn on logs, tracing or session replay, add the same protection there.
+
+Sentry also collects data such as the IP address and the browser headers. The `dataCollection` option of `Sentry.init` controls this. The app uses the default values.
