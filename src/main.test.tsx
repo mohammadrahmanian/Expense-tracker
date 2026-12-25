@@ -48,7 +48,7 @@ const openAppWithSentryLogsAt = async (path: string) => {
   closeApp = () => root.unmount();
   const appOptions = { ...Sentry.getClient()!.getOptions() };
   await Sentry.close();
-  Sentry.init({ ...appOptions, enableLogs: true });
+  Sentry.init({ ...appOptions, beforeSendLog: undefined });
 };
 
 const logIn = async () => {

@@ -37,9 +37,6 @@ export function initializeSentry() {
     // Only enable in production by default
     enabled: import.meta.env.MODE === "production",
 
-    // Enable structured logging
-    enableLogs: true,
-
     // Performance monitoring - sample 10% of transactions in production
     tracesSampleRate: import.meta.env.MODE === "production" ? 0.1 : 1.0,
 
