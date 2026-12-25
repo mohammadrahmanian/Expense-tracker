@@ -6,6 +6,9 @@ import { VitePWA } from "vite-plugin-pwa";
 
 import { validateEnv } from "./src/utils/validateEnv.ts";
 
+const isHighchartsModule = (id: string) =>
+  /\/node_modules\/(@highcharts\/react|highcharts)\//.test(id);
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   // Load env file based on `mode` in the current working directory.
@@ -76,8 +79,19 @@ export default defineConfig(({ mode }) => {
         },
       },
     },
+    optimizeDeps: {
+      exclude: ["highcharts", "@highcharts/react"],
+    },
     build: {
       sourcemap: true,
+      rolldownOptions: {
+        output: {
+          chunkFileNames: ({ moduleIds }) =>
+            moduleIds.every(isHighchartsModule)
+              ? "assets/highcharts/[name]-[hash].js"
+              : "assets/[name]-[hash].js",
+        },
+      },
     },
     plugins: [
       react(),
@@ -91,7 +105,7 @@ export default defineConfig(({ mode }) => {
           cleanupOutdatedCaches: true,
           skipWaiting: true,
           clientsClaim: true,
-          globIgnores: ["**/splash/**"],
+          globIgnores: ["**/splash/**", "**/highcharts/**"],
           runtimeCaching: [
             {
               // API endpoints contain authenticated user data - never cache

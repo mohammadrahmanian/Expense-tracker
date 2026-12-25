@@ -1,7 +1,7 @@
 import * as React from "react";
 
-import Highcharts from "highcharts";
-import { HighchartsReact } from "highcharts-react-official";
+import { Chart } from "@highcharts/react";
+import type Highcharts from "highcharts";
 
 import { cn } from "@/lib/utils";
 
@@ -41,8 +41,7 @@ const HighchartsContainer = React.forwardRef<
       className={cn("flex justify-center text-xs", className)}
       {...props}
     >
-      <HighchartsReact
-        highcharts={Highcharts}
+      <Chart
         options={chartOptions}
         containerProps={{ style: { width: "100%", height: "100%" } }}
       />
