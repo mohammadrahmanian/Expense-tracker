@@ -16,6 +16,17 @@ When a prompt asks to add a feature, fix a bug, or add tests:
 
 ---
 
+## Design system (mandatory)
+
+1. Read [DESIGN.md](DESIGN.md) before every pen.dev task and before designing, reviewing, implementing or modifying UI, including code-only work.
+2. Inspect the relevant components, Context fields and variables in `Expensio.lib.pen` through Pencil MCP. Access all `.pen` files through Pencil MCP only.
+3. Check for an existing component, variant or slot that meets the need.
+4. Prefer composing existing components to creating new ones.
+5. Use applicable semantic tokens for every supported property.
+6. Never hardcode a value when an applicable token exists.
+7. Follow the [override approval process](DESIGN.md#override-approval) even when the initial request explicitly asks for an override. Wait for separate confirmation before making the conflicting change.
+8. Complete the [design audit](DESIGN.md#design-audit) and report any checks you could not run.
+
 ## Quick Reference
 
 - **Add API endpoint**: `src/services/api.ts` ([architecture](docs/agents/architecture.md))
